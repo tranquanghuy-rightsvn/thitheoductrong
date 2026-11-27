@@ -109,6 +109,17 @@
   .prose .pl-cuts span, .prose .pl-cuts em { grid-column: 1; font-size: 14px; }
   .prose .pl-cuts strong { grid-column: 2; grid-row: 1; }
 }
+
+/* Ảnh minh họa (vòng 3) */
+.prose .pl-side { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: center; margin: 20px 0 24px; padding: 12px; border-radius: 14px; background: var(--c-bg-card); border: 1px solid var(--c-border); }
+.prose .pl-side--rev img { order: 2; }
+.prose .pl-side img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; background: var(--c-bg-image); }
+.prose .pl-side figcaption { font-size: 15px; line-height: 1.6; color: var(--c-text); }
+.prose .pl-side figcaption b { display: block; margin-bottom: 4px; font-size: 17px; color: var(--c-heading); }
+@media (max-width: 640px) {
+  .prose .pl-side { grid-template-columns: 1fr; gap: 10px; }
+  .prose .pl-side--rev img { order: 0; }
+}
   </style>
 </head>
 <body>
@@ -215,6 +226,10 @@
 </div>
 <p>Vì sao phải chia kỹ như vậy? Mỗi vùng trên con heo vận động khác nhau nên thớ thịt cũng khác nhau. Vùng vai làm việc nhiều, thịt có gân nhẹ và mỡ len giữa các thớ, nấu lâu vẫn mềm. Vùng đùi to, chắc, gần như toàn nạc. Vùng bụng xếp lớp nạc và mỡ xen kẽ. Phần chân nhiều da, gân. Nếu trộn lẫn các vùng này với nhau, món kho sẽ chỗ mềm chỗ dai, món xào chỗ khô chỗ ngấy.</p>
 <p>Với bữa cơm gia đình, mua nửa ký thịt rồi tự cắt không phải chuyện lớn. Nhưng với một quán cơm nấu vài chục suất, hay một nhà hàng phục vụ cả trăm khách mỗi tối, việc tự pha lóc tốn thời gian, cần dao thớt riêng, cần người có tay nghề và chỗ làm sạch sẽ. Đó là lúc thịt đã chia sẵn theo phần trở thành lựa chọn hợp lý.</p>
+<figure class="pl-side">
+  <img src="../assets/images/tin-tuc/thit-heo-pha-loc-la-gi/chat-xuong-bang-dao.webp" width="960" height="720" loading="lazy" alt="Bàn tay cầm dao chặt to đang tách miếng thịt khỏi xương trên thớt">
+  <figcaption><b>Lóc thịt là việc của tay nghề</b>Muốn tách thịt khỏi xương gọn gàng cần dao chặt nặng, thớt dày, chỗ làm riêng và người quen tay. Làm vội lúc sáng sớm rất dễ để sót thịt bám xương hoặc chặt vụn xương.</figcaption>
+</figure>
 
 <h2>Đi một vòng quanh con heo: từng phần dùng vào đâu</h2>
 <p>Bấm vào từng vùng trên sơ đồ (hoặc đọc lần lượt các thẻ bên dưới) để xem phần thịt đang có tại Thịt Heo Đức Trọng và những món các bếp hay dùng. Sơ đồ chỉ mang tính minh họa vị trí tương đối.</p>
@@ -278,6 +293,7 @@
 
 <h2>Bếp quán được lợi gì khi mua thịt chia sẵn?</h2>
 <p>Nhìn bề ngoài, thịt pha lóc chỉ là "tiện". Thực tế nó tác động thẳng vào bốn việc mà chủ quán nào cũng phải tính mỗi ngày.</p>
+<figure class="post-fig"><img src="../assets/images/tin-tuc/thit-heo-pha-loc-la-gi/bep-nha-hang.webp" width="960" height="540" loading="lazy" alt="Gian bếp nhà hàng với dãy bàn inox, đầu bếp đang chuẩn bị món trước giờ phục vụ"><figcaption>Trong bếp nhà hàng, mỗi phút tiết kiệm ở khâu sơ chế đều đáng giá (ảnh minh họa)</figcaption></figure>
 <div class="pl-gains">
   <div class="pl-gain"><span class="pl-gain__k">Thời gian</span><h3>Rút ngắn giờ sơ chế</h3><p>Không phải lọc xương, tách mỡ, chia miếng lúc sáng sớm. Người bếp chỉ việc rửa, thái theo món và bắt tay vào nấu.</p></div>
   <div class="pl-gain"><span class="pl-gain__k">Chất lượng</span><h3>Món ra đều tay</h3><p>Cùng một phần thịt mỗi ngày thì món kho hôm nay và tuần sau có độ mềm, độ béo giống nhau. Khách quen nhận ra ngay sự ổn định này.</p></div>
@@ -285,6 +301,10 @@
   <div class="pl-gain"><span class="pl-gain__k">Hao hụt</span><h3>Ít phần thừa bỏ phí</h3><p>Món nào cần phần nào thì đặt phần đó. Không còn cảnh mua cả khối rồi tồn một đống mỡ, xương không biết dùng vào đâu.</p></div>
 </div>
 <p>Còn một cái lợi ít ai nói tới: cất trữ gọn hơn. Mỗi phần cho vào một hộp hoặc túi, ghi tên món sẽ nấu, đặt vào ngăn mát hoặc ngăn đông tùy lịch dùng. Bếp nhỏ, tủ lạnh ít chỗ sẽ thấy rõ điều này. Ngoài ra, miếng thịt gọn giúp người nhận hàng nhìn rõ màu thịt, thớ thịt và lớp mỡ, nên dễ phát hiện miếng không đạt ngay khi nhận.</p>
+<figure class="pl-side pl-side--rev">
+  <img src="../assets/images/tin-tuc/thit-heo-pha-loc-la-gi/mieng-thit-chia-san.webp" width="960" height="720" loading="lazy" alt="Một khối thịt nạc heo đã lọc sạch đặt trên thớt gỗ cạnh con dao">
+  <figcaption><b>Miếng gọn, nhìn là biết chất lượng</b>Thịt đã lọc sạch mỡ thừa và màng gân lộ rõ màu hồng tươi, thớ thịt đều. Người bếp chỉ việc rửa qua rồi thái theo món.</figcaption>
+</figure>
 
 <h2>Tự pha lóc hay mua theo phần: nên chọn cách nào?</h2>
 <p>Không phải bếp nào cũng nên bỏ hẳn việc tự pha lóc. Mỗi cách có chỗ hợp riêng:</p>
@@ -302,6 +322,7 @@
     <p>Mua sẵn những phần dùng nhiều như nạc vai, thịt đùi, ba chỉ, còn món đặc biệt thì bếp tự xử lý thêm. Nhiều quán đang làm theo cách này.</p>
   </div>
 </div>
+<figure class="post-fig"><img src="../assets/images/tin-tuc/thit-heo-pha-loc-la-gi/quay-thit-cho.webp" width="960" height="600" loading="lazy" alt="Quầy thịt heo trong một khu chợ, thịt bày thành từng khối lớn trên sạp"><figcaption>Ở chợ, thịt thường bày thành khối lớn, người mua tự chọn rồi nhờ chặt theo ý (ảnh minh họa)</figcaption></figure>
 <p class="pl-formula"><span>Chi phí thật</span> = giá mỗi ký + tiền công + thời gian + phần hao hụt khi cắt tỉa + phần dư không dùng tới</p>
 <p>Khi tính chi phí, đừng chỉ so giá mỗi ký. Nhiều chủ quán làm phép tính trên một lần và thấy mua đúng phần dễ kiểm soát hơn họ nghĩ.</p>
 

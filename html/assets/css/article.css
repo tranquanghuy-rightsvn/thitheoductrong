@@ -9,6 +9,21 @@
 .post-fig { margin: 22px 0; }
 .prose .post-fig img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; background: var(--c-bg-image); }
 .post-fig figcaption { margin-top: 8px; color: #555; font-size: 14px; line-height: 1.5; text-align: center; }
+/* Ảnh cạnh chữ */
+.prose .post-side { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; margin: 22px 0; padding: 12px; background: var(--c-bg-card); border: 1px solid var(--c-border); border-radius: 14px; }
+.prose .post-side img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; background: var(--c-bg-image); }
+.prose .post-side--rev img { order: 2; }
+.post-side figcaption { color: var(--c-text); font-size: 15px; line-height: 1.6; }
+.post-side figcaption b { display: block; margin-bottom: 4px; color: var(--c-heading); font-size: 17px; }
+/* Cụm 2-3 ảnh */
+.prose .post-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 22px 0; }
+.post-row figure { margin: 0; }
+.prose .post-row img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; margin: 0; border-radius: 10px; background: var(--c-bg-image); }
+.post-row figcaption { margin-top: 6px; color: #555; font-size: 14px; line-height: 1.45; text-align: center; }
+@media (max-width: 640px) {
+  .prose .post-side { grid-template-columns: 1fr; gap: 10px; }
+  .prose .post-side--rev img { order: 0; }
+}
 
 /* Mục lục */
 .tv-toc { margin: 0 0 24px; padding: 16px 20px; background: var(--c-bg-card); border: 1px solid var(--c-border); border-radius: 9px; }

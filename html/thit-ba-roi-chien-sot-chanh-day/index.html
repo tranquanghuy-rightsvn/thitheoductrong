@@ -109,6 +109,20 @@
 .prose .cd-fruit li { position: relative; padding: 4px 0 4px 22px; font-size: 15px; }
 .prose .cd-fruit li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--c-bg-hero); border: 2px solid var(--c-primary); box-sizing: border-box; }
 .prose .cd-fruit p { margin: 0; font-size: 14px; color: #555; }
+
+/* Ảnh minh họa (vòng 3) */
+.prose .cd-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 2px; }
+.prose .cd-duo figure { margin: 0; }
+.prose .cd-duo img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; background: var(--c-bg-image); }
+.prose .cd-duo figcaption { margin-top: 6px; font-size: 13px; line-height: 1.45; color: #555; text-align: center; }
+.prose .cd-side { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; margin: 18px 0 24px; padding: 12px; border-radius: 14px; background: var(--c-bg-card); border: 1px solid var(--c-border); }
+.prose .cd-side img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; background: var(--c-bg-image); }
+.prose .cd-side figcaption { font-size: 15px; line-height: 1.6; color: var(--c-text); }
+.prose .cd-side figcaption b { display: block; margin-bottom: 4px; font-size: 17px; color: var(--c-heading); }
+@media (max-width: 640px) {
+  .prose .cd-duo { grid-template-columns: 1fr; }
+  .prose .cd-side { grid-template-columns: 1fr; gap: 10px; }
+}
   </style>
 </head>
 <body>
@@ -229,6 +243,10 @@
     <li>Trái còn xanh, chua gắt thì để ngoài nhiệt độ phòng thêm vài ngày cho chín rồi mới dùng.</li>
   </ul>
   <p>Ruột chanh dây chưa dùng hết có thể cho vào hộp kín cất ngăn đông, lần sau lấy ra nấu sốt vẫn giữ được mùi thơm.</p>
+  <div class="cd-duo">
+    <figure><img src="../assets/images/tin-tuc/thit-ba-roi-chien-sot-chanh-day/chanh-day-tren-gian.webp" width="960" height="640" loading="lazy" alt="Những trái chanh dây vỏ tím chín treo trên giàn"><figcaption>Chanh dây vỏ tím, loại trồng nhiều ở Lâm Đồng</figcaption></figure>
+    <figure><img src="../assets/images/tin-tuc/thit-ba-roi-chien-sot-chanh-day/chanh-day-bo-doi.webp" width="960" height="640" loading="lazy" alt="Trái chanh dây nguyên và trái bổ đôi lộ phần ruột vàng nhiều hạt"><figcaption>Ruột vàng, mọng nước là trái đã chín kỹ</figcaption></figure>
+  </div>
 </div>
 
 <h2>Chọn phần thịt nào?</h2>
@@ -266,6 +284,7 @@
   <li><span class="cd-steps__time">7 phút</span><h3>Nấu sốt chanh dây</h3><p>Lọc ruột chanh dây qua rây lấy nước cốt, giữ lại một muỗng hạt để trang trí. Phi thơm tỏi với chút dầu, cho nước chanh dây, đường, vài giọt nước mắm, đun nhỏ lửa đến khi sốt hơi sánh.</p></li>
   <li><span class="cd-steps__time">1 phút</span><h3>Đảo sốt và hoàn thiện</h3><p>Cho thịt vào chảo sốt, đảo thật nhanh khoảng một phút cho sốt bám đều rồi tắt bếp. Rắc hạt chanh dây, ớt thái lát lên trên, dọn ngay khi còn nóng.</p></li>
 </ol>
+<figure class="post-fig"><img src="../assets/images/tin-tuc/thit-ba-roi-chien-sot-chanh-day/ba-chi-chien-dua-leo.webp" width="960" height="720" loading="lazy" alt="Ba chỉ chiên giòn thái miếng bày cùng dưa leo, rau thơm và chén nước chấm"><figcaption>Ba chỉ chiên giòn ăn kèm dưa leo, rau thơm cho bớt ngấy (ảnh minh họa)</figcaption></figure>
 
 <h2>Hai bí quyết quyết định món ngon</h2>
 <div class="cd-secret">
@@ -280,6 +299,11 @@
     <p>Vị đắng thường do xay hoặc giã nát hạt chanh dây, hoặc đun sốt quá lâu. Chỉ dùng muỗng ấn nhẹ phần ruột trên rây, không nghiền hạt. Nêm đường từ từ, vì chanh dây mỗi mùa chua khác nhau.</p>
   </div>
 </div>
+
+<figure class="cd-side">
+  <img src="../assets/images/tin-tuc/thit-ba-roi-chien-sot-chanh-day/ba-chi-chien-gion.webp" width="960" height="723" loading="lazy" alt="Miếng ba chỉ chiên vàng giòn được thái lát, thấy rõ lớp bì phồng và thớ nạc">
+  <figcaption><b>Nhìn mặt cắt để biết chiên đạt</b>Lớp bì vàng đều, phồng giòn, phần nạc bên trong trắng ngà và còn ẩm. Nếu bì còn dẻo, cho thịt vào chiên lần hai thêm một chút.</figcaption>
+</figure>
 
 <h2>Lỗi hay gặp và cách sửa</h2>
 <div class="cd-fix">
