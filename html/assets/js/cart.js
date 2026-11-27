@@ -4,8 +4,8 @@
   // Chép từ assets/data/products.json: đổi JSON phải sửa cả danh sách này.
   const CATALOG = [
     ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 10],
-    ['ba-chi-rut-suon', 'Ba chỉ rút sườn', 155000, 0],
-    ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 0],
+    ['ba-chi-rut-suon', 'Ba chỉ rút sườn', 155000, 20],
+    ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 20],
     ['nac-vai', 'Nạc vai', 120000, 20],
     ['thit-dui', 'Thịt đùi', 120000, 20],
     ['ma-heo', 'Má heo', 140000, 20],
@@ -20,12 +20,14 @@
     ['xuong-dau-heo', 'xương đầu heo', 60000, 20],
     ['xuong-lon-xon', 'Xương lộn xộn', 80000, 20],
     ['tiet-heo', 'Tiết heo', 0, 20],
-    ['mo-phan', 'Mỡ phần', 80000, 0],
-    ['oc-heo', 'Óc heo', 90000, 1],
-    ['tai-heo', 'Tai heo', 140000, 2],
+    ['mo-phan', 'Mỡ phần', 80000, 20],
+    ['oc-heo', 'Óc heo', 90000, 20],
+    ['tai-heo', 'Tai heo', 140000, 20],
     ['luoi-heo', 'Lưỡi heo', 150000, 20],
   ].map(([slug, name, price, stock]) => ({ slug, name, price, stock }));
 
+  // Gốc website tính từ vị trí file này (assets/js/cart.js), đúng ở mọi độ sâu thư mục.
+  const ROOT = new URL('../../', document.currentScript.src).href;
   const KEY = 'ductrong-cart';
   const HOTLINE = '0986 380 170';
   const STEP = 0.5;
@@ -125,9 +127,9 @@
       const remove = control('Xóa', `Xóa ${item.name} khỏi giỏ`, 'remove', () => setQty(item.slug, 0));
       remove.className = 'cart__remove';
       return el('li', { className: 'cart__line' },
-        el('img', { src: `assets/images/products/${item.slug}.webp`, alt: '', width: 72, height: 72 }),
+        el('img', { src: `${ROOT}assets/images/products/${item.slug}.webp`, alt: '', width: 72, height: 72 }),
         el('div', { className: 'cart__info' },
-          el('a', { href: `products/${item.slug}.html`, textContent: item.name }),
+          el('a', { href: `${ROOT}products/${item.slug}/`, textContent: item.name }),
           el('span', { textContent: item.price ? `${money(item.price)}/kg` : 'Giá: Liên hệ' })),
         el('div', { className: 'cart__qty' },
           control('−', `Giảm ${item.name}`, 'minus', () => setQty(item.slug, item.qty - STEP), item.qty <= STEP),
@@ -186,7 +188,7 @@
       document.querySelector('#qr-empty').hidden = ready;
     };
     image.addEventListener('error', () => showQr(false));
-    image.src = QR.image;
+    image.src = new URL(QR.image, ROOT).href;
     ['bank', 'account', 'owner'].forEach((key) => { document.querySelector(`#qr-${key}`).textContent = QR[key]; });
     showQr(true);
   }
@@ -207,7 +209,7 @@
     `Tạm tính: ${totalText(items)} (chưa gồm phí giao hàng nếu có)`,
     `Người nhận: ${data.get('name').trim()}`,
     `Điện thoại: ${data.get('phone').trim()}`,
-    `Địa chỉ: ${data.get('address').trim()}, ${document.querySelector('#area').value}`,
+    `Địa chỉ: ${data.get('address').trim()}, ${data.get('ward') || 'Xã Đức Trọng'}, ${document.querySelector('#area').value}`,
     `Thanh toán: ${data.get('payment')}`,
     data.get('note').trim() ? `Ghi chú: ${data.get('note').trim()}` : '',
   ].filter(Boolean).join('\n');
