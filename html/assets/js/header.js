@@ -9,7 +9,8 @@
   const empty = list.querySelector('[data-empty]');
   const normalize = (text) => text.toLowerCase().normalize('NFD')
     .replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
-  const links = [...list.querySelectorAll('a')].map((link) => ({ link, name: normalize(link.textContent) }));
+  // Tìm theo tên hiển thị + tên gọi khác (data-search, không hiển thị), vd "thịt ba chỉ", "ba rọi".
+  const links = [...list.querySelectorAll('a')].map((link) => ({ link, name: normalize(`${link.textContent} ${link.dataset.search || ''}`) }));
 
   const filter = () => {
     const words = normalize(input.value).split(' ').filter(Boolean);

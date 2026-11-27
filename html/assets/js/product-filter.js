@@ -8,7 +8,7 @@
     .replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
   const items = [...grid.querySelectorAll(':scope > li')].map((li) => ({
     li,
-    name: normalize(li.querySelector('h3')?.textContent || ''),
+    name: normalize(`${li.querySelector('h3')?.textContent || ''} ${li.dataset.search || ''}`), // gồm tên gọi khác (data-search)
   }));
 
   const filter = () => {

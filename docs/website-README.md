@@ -80,3 +80,11 @@ Nội dung nằm sẵn trong HTML, trừ giỏ hàng và nội dung đơn do `ca
 - Bản đồ ở trang liên hệ / bảng giá vẫn là khung nhúng Google Maps, cần có mạng.
 - Số lượt xem là số cố định tại thời điểm tải.
 - `class` trong HTML phần lớn giữ theo CSS của trang gốc.
+
+## Tên gọi tìm kiếm của sản phẩm
+
+Mỗi sản phẩm có thêm tên gọi khác để tìm kiếm (không hiển thị), đặt trong thuộc tính `data-search`:
+- 21 link gợi ý trong ô tìm kiếm ở header của **mọi trang** (`.search-autocomplete > a`);
+- 21 thẻ sản phẩm ở trang chủ (`#prod-grid > li.prod`).
+
+Ví dụ Ba chỉ có sườn: `thịt ba chỉ, ba rọi, thịt ba rọi, ...`. Tìm kiếm không phân biệt dấu, hoa thường; gõ nhiều từ thì phải khớp đủ các từ. Đổi tên gọi của một sản phẩm thì phải sửa ở tất cả các trang. Tránh đưa vào tên gọi những từ làm sản phẩm ra sai kết quả (vd "không xương" khiến gõ "xương" ra cả ba chỉ).
