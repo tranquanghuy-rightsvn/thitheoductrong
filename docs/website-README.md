@@ -26,7 +26,6 @@ Tên miền: `https://thitheoductrong.vn`. Mỗi trang có khối `<!-- seo --> 
     html/
     ├── index.html           trang chủ
     ├── <slug>/index.html    trang con, 21 bài viết, gio-hang, thanh-toan
-    ├── danh-muc-*/index.html  7 trang danh mục
     ├── products/<slug>/index.html  21 trang chi tiết
     ├── sitemap.xml, robots.txt, llms.txt
     └── assets/
