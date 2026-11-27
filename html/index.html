@@ -52,17 +52,6 @@
       <ul>
         <li><a href="index.html" class="is-active" aria-current="page" title="Trang chủ"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg><span class="home-label">Trang chủ</span></a></li>
         <li><a href="gioi-thieu.html">Giới thiệu</a></li>
-        <li class="has-sub"><a href="san-pham.html">Danh mục sản phẩm <svg class="ic ic-down" aria-hidden="true"><use href="#i-down"></use></svg></a>
-          <ul class="sub">
-            <li><a href="danh-muc-ba-chi.html">Ba chỉ</a></li>
-            <li><a href="danh-muc-suon.html">Sườn</a></li>
-            <li><a href="danh-muc-thit-nac.html">Thịt nạc</a></li>
-            <li><a href="danh-muc-chan-gio.html">Chân giò</a></li>
-            <li><a href="danh-muc-noi-tang.html">Nội tạng</a></li>
-            <li><a href="danh-muc-xuong.html">Xương</a></li>
-            <li><a href="danh-muc-khac.html">Khác</a></li>
-          </ul>
-        </li>
         <li><a href="dich-vu.html">Dịch vụ</a></li>
         <li><a href="bang-gia.html">Bảng giá</a></li>
         <li><a href="tin-tuc.html">Tin tức</a></li>
@@ -81,7 +70,7 @@
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Nguồn gốc rõ ràng, kiểm dịch đầy đủ</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Giao hàng nhanh tại Đức Trọng và khu vực lân cận</li>
         </ul>
-        <a class="btn-primary" href="#ban-chay">Mua ngay <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+        <a class="btn-primary" href="#san-pham">Mua ngay <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
       </div>
     </section>
 
@@ -94,56 +83,143 @@
       </ul>
     </section>
 
-    <section class="wrap cats" aria-labelledby="h-cats">
-      <h2 id="h-cats">Danh mục sản phẩm</h2>
-      <ul class="cats__grid">
-        <li><a class="cat" href="danh-muc-ba-chi.html"><img width="600" height="600" src="assets/images/products/ba-chi-co-suon.webp" alt=""><span>Ba chỉ</span></a></li>
-        <li><a class="cat" href="danh-muc-suon.html"><img width="600" height="600" src="assets/images/products/suon-gia-suon-cay.webp" alt=""><span>Sườn</span></a></li>
-        <li><a class="cat" href="danh-muc-thit-nac.html"><img width="600" height="600" src="assets/images/products/nac-vai.webp" alt=""><span>Thịt nạc</span></a></li>
-        <li><a class="cat" href="danh-muc-chan-gio.html"><img width="600" height="600" src="assets/images/products/chan-gio-truoc.webp" alt=""><span>Chân giò</span></a></li>
-        <li><a class="cat" href="danh-muc-noi-tang.html"><img width="600" height="600" src="assets/images/products/long-non.webp" alt=""><span>Nội tạng</span></a></li>
-        <li><a class="cat" href="danh-muc-xuong.html"><img width="600" height="600" src="assets/images/products/xuong-dau-heo.webp" alt=""><span>Xương</span></a></li>
-        <li><a class="cat" href="danh-muc-khac.html"><img width="600" height="600" src="assets/images/products/tiet-heo.webp" alt=""><span>Khác</span></a></li>
-      </ul>
-    </section>
-
-    <section class="wrap best" id="ban-chay" aria-labelledby="h-best">
+    <section class="wrap best" id="san-pham" aria-labelledby="h-best">
       <div class="head">
-        <h2 id="h-best">Sản phẩm bán chạy</h2>
-        <a class="more" href="san-pham.html">Xem tất cả <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+        <h2 id="h-best">Sản phẩm</h2>
+        <div class="search prod-search" role="search">
+          <input id="prod-search" type="search" autocomplete="off" aria-label="Tìm nhanh sản phẩm" aria-controls="prod-grid" placeholder="Tìm nhanh: ba chỉ, sườn, tim...">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
+        </div>
       </div>
-      <ul class="best__grid">
+      <ul class="best__grid" id="prod-grid">
         <li class="prod">
-          <a class="prod__img" href="products/ba-chi-co-suon.html" tabindex="-1" aria-hidden="true"><img width="600" height="600" src="assets/images/products/ba-chi-co-suon.webp" alt=""></a>
+          <a class="prod__img" href="products/ba-chi-co-suon.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/ba-chi-co-suon.webp" alt=""></a>
           <h3><a href="products/ba-chi-co-suon.html">Ba chỉ có sườn</a></h3>
           <p class="prod__price">140.000 đ/kg</p>
           <button type="button" class="btn-outline" data-add="Ba chỉ có sườn"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
         </li>
         <li class="prod">
-          <a class="prod__img" href="products/nac-vai.html" tabindex="-1" aria-hidden="true"><img width="600" height="600" src="assets/images/products/nac-vai.webp" alt=""></a>
+          <a class="prod__img" href="products/ba-chi-rut-suon.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/ba-chi-rut-suon.webp" alt=""></a>
+          <h3><a href="products/ba-chi-rut-suon.html">Ba chỉ rút sườn</a></h3>
+          <p class="prod__price">155.000 đ/kg</p>
+          <button type="button" class="btn-outline" disabled>Hết hàng</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/suon-gia-suon-cay.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/suon-gia-suon-cay.webp" alt=""></a>
+          <h3><a href="products/suon-gia-suon-cay.html">Sườn già (sườn cây)</a></h3>
+          <p class="prod__price">140.000 đ/kg</p>
+          <button type="button" class="btn-outline" disabled>Hết hàng</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/nac-vai.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/nac-vai.webp" alt=""></a>
           <h3><a href="products/nac-vai.html">Nạc vai</a></h3>
           <p class="prod__price">120.000 đ/kg</p>
           <button type="button" class="btn-outline" data-add="Nạc vai"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
         </li>
         <li class="prod">
-          <a class="prod__img" href="products/chan-gio-truoc.html" tabindex="-1" aria-hidden="true"><img width="600" height="600" src="assets/images/products/chan-gio-truoc.webp" alt=""></a>
+          <a class="prod__img" href="products/thit-dui.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/thit-dui.webp" alt=""></a>
+          <h3><a href="products/thit-dui.html">Thịt đùi</a></h3>
+          <p class="prod__price">120.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Thịt đùi"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/ma-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/ma-heo.webp" alt=""></a>
+          <h3><a href="products/ma-heo.html">Má heo</a></h3>
+          <p class="prod__price">140.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Má heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/chan-gio-truoc.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/chan-gio-truoc.webp" alt=""></a>
           <h3><a href="products/chan-gio-truoc.html">Chân giò trước</a></h3>
           <p class="prod__price">110.000 đ/kg</p>
           <button type="button" class="btn-outline" data-add="Chân giò trước"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
         </li>
         <li class="prod">
-          <a class="prod__img" href="products/tim-heo.html" tabindex="-1" aria-hidden="true"><img width="600" height="600" src="assets/images/products/tim-heo.webp" alt=""></a>
+          <a class="prod__img" href="products/chan-gio-sau.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/chan-gio-sau.webp" alt=""></a>
+          <h3><a href="products/chan-gio-sau.html">Chân giò sau</a></h3>
+          <p class="prod__price">110.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Chân giò sau"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/long-non.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/long-non.webp" alt=""></a>
+          <h3><a href="products/long-non.html">Lòng non</a></h3>
+          <p class="prod__price">60.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Lòng non"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/pheo-ruot-gia.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/pheo-ruot-gia.webp" alt=""></a>
+          <h3><a href="products/pheo-ruot-gia.html">Phèo (ruột già)</a></h3>
+          <p class="prod__price">60.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Phèo (ruột già)"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/da-day-bao-tu.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/da-day-bao-tu.webp" alt=""></a>
+          <h3><a href="products/da-day-bao-tu.html">Dạ dày (bao tử)</a></h3>
+          <p class="prod__price">140.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Dạ dày (bao tử)"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/tim-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/tim-heo.webp" alt=""></a>
           <h3><a href="products/tim-heo.html">Tim heo</a></h3>
           <p class="prod__price">140.000 đ/kg</p>
           <button type="button" class="btn-outline" data-add="Tim heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
         </li>
         <li class="prod">
-          <a class="prod__img" href="products/gan-heo.html" tabindex="-1" aria-hidden="true"><img width="600" height="600" src="assets/images/products/gan-heo.webp" alt=""></a>
+          <a class="prod__img" href="products/gan-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/gan-heo.webp" alt=""></a>
           <h3><a href="products/gan-heo.html">Gan heo</a></h3>
           <p class="prod__price">60.000 đ/kg</p>
           <button type="button" class="btn-outline" data-add="Gan heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
         </li>
+        <li class="prod">
+          <a class="prod__img" href="products/cat-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/cat-heo.webp" alt=""></a>
+          <h3><a href="products/cat-heo.html">Cật heo</a></h3>
+          <p class="prod__price">60.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Cật heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/xuong-dau-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/xuong-dau-heo.webp" alt=""></a>
+          <h3><a href="products/xuong-dau-heo.html">xương đầu heo</a></h3>
+          <p class="prod__price">60.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="xương đầu heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/xuong-lon-xon.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/xuong-lon-xon.webp" alt=""></a>
+          <h3><a href="products/xuong-lon-xon.html">Xương lộn xộn</a></h3>
+          <p class="prod__price">80.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Xương lộn xộn"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/tiet-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/tiet-heo.webp" alt=""></a>
+          <h3><a href="products/tiet-heo.html">Tiết heo</a></h3>
+          <p class="prod__price">Liên hệ</p>
+          <button type="button" class="btn-outline" data-add="Tiết heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/mo-phan.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/mo-phan.webp" alt=""></a>
+          <h3><a href="products/mo-phan.html">Mỡ phần</a></h3>
+          <p class="prod__price">80.000 đ/kg</p>
+          <button type="button" class="btn-outline" disabled>Hết hàng</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/oc-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/oc-heo.webp" alt=""></a>
+          <h3><a href="products/oc-heo.html">Óc heo</a></h3>
+          <p class="prod__price">90.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Óc heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/tai-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/tai-heo.webp" alt=""></a>
+          <h3><a href="products/tai-heo.html">Tai heo</a></h3>
+          <p class="prod__price">140.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Tai heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
+        <li class="prod">
+          <a class="prod__img" href="products/luoi-heo.html" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="assets/images/products/luoi-heo.webp" alt=""></a>
+          <h3><a href="products/luoi-heo.html">Lưỡi heo</a></h3>
+          <p class="prod__price">150.000 đ/kg</p>
+          <button type="button" class="btn-outline" data-add="Lưỡi heo"><svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ</button>
+        </li>
       </ul>
+      <p class="prod-empty" id="prod-empty" role="status" hidden>Không tìm thấy sản phẩm phù hợp. Gọi <a href="tel:0986380170">0986 380 170</a> để được tư vấn.</p>
     </section>
 
     <section class="block news" aria-labelledby="h-news">
@@ -566,5 +642,6 @@
   <script src="assets/js/carousel.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
   <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/product-filter.js" defer></script>
 </body>
 </html>

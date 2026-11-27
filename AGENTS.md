@@ -17,10 +17,10 @@
 | Hạng mục | Quy ước |
 |---|---|
 | CSS | Mọi trang: `fonts.css`, `components/carousel.css`, `home.css` (biến màu, khung chung, thẻ, nút). 44 trang con nạp thêm `pages.css` |
-| JS | `header.js` (gợi ý tìm kiếm), `mobile-menu.js`, `carousel.js`, `forms.js`, `cart.js` (giỏ hàng, thanh toán); trang sản phẩm thêm `lightbox.js` |
+| JS | `header.js` (gợi ý tìm kiếm), `product-filter.js` (lọc sản phẩm ở trang chủ), `mobile-menu.js`, `carousel.js`, `forms.js`, `cart.js` (giỏ hàng, thanh toán); trang sản phẩm thêm `lightbox.js` |
 | Khung chung | Header, menu, footer, bộ icon SVG được **chép vào từng trang** (không có bước build). Sửa khung phải sửa đủ 45 trang |
-| Menu | Mục cấp 1 giữ theo web cũ; menu con "Danh mục sản phẩm" theo `products.json` (xem 6.2). Mục đang chọn: `class="is-active" aria-current="page"` |
-| Trang chủ | Mục 1–6 theo thiết kế → Tin tức mới → Câu hỏi thường gặp → mục 7 → footer |
+| Menu | Mục cấp 1 giữ theo web cũ, **đã bỏ mục "Danh mục sản phẩm" (chủ dự án yêu cầu 27/11/2026)** (xem 6.2). Mục đang chọn: `class="is-active" aria-current="page"` |
+| Trang chủ | Hero → Cam kết → **Sản phẩm (đủ 21 sản phẩm, `#san-pham`)** (chủ dự án yêu cầu 27/11/2026: bỏ mục Danh mục sản phẩm và Sản phẩm bán chạy, thay bằng toàn bộ sản phẩm để khách mua; nút "Mua ngay" trỏ về `#san-pham`; thẻ chép từ `san-pham.html`, đổi sản phẩm phải sửa cả hai; có ô "Tìm nhanh" lọc theo tên khi gõ, không phân biệt dấu: `product-filter.js`, chỉ nạp ở trang chủ) → Tin tức mới → Câu hỏi thường gặp → mục 7 → footer |
 | Sản phẩm | **Theo yêu cầu chủ dự án (27/11/2026)**: sản phẩm và danh mục lấy từ `html/assets/data/products.json` (21 sản phẩm, 7 danh mục, giá bán lẻ theo kg). Sản phẩm cũ đã bỏ. HTML viết sẵn, **không tự đọc JSON**: đổi JSON phải sửa cả HTML và danh sách trong `header.js` |
 | Tên website | **Chủ dự án yêu cầu (27/11/2026):** mọi trang chỉ dùng tên "Thịt Heo Đức Trọng". Đã gỡ pháp nhân, ĐKDN, ISO, email, địa chỉ, bản đồ, cam kết VAT/giao từ 10kg và ưu đãi sỉ 20kg của đơn vị cũ; đã gỡ mục Đánh giá (lời khen đơn vị cũ). Chỉ thêm lại khi có thông tin, đánh giá thật. Bản trước khi đổi: `backup/truoc-doi-ten-2026-11-27/`. **Còn lại:** 21 ảnh tin tức/bài viết in watermark tên miền, logo, số điện thoại cũ |
 | Ảnh sản phẩm | `assets/images/products/`: ảnh minh họa giấy phép CC, **không phải hàng thật**. Theo yêu cầu chủ dự án, đã xóa trang `nguon-anh.html` và mọi chữ "Nguồn ảnh" trên web. Thông tin tác giả, giấy phép còn trong `assets/images/products/CREDITS.md`. **Rủi ro:** giấy phép CC BY, CC BY-SA yêu cầu ghi nguồn khi hiển thị; trước khi đưa lên web thật phải thay bằng ảnh của cửa hàng. 10 ảnh có `illustrative: true` trong JSON chưa khớp hẳn sản phẩm |
@@ -142,8 +142,8 @@ Một hàng, 4 cụm, canh giữa theo chiều dọc.
 > **Ghim khi cuộn (chủ dự án yêu cầu):** từ 992px ghim cả header và thanh menu (74 + 44px); dưới 992px ghim header (menu là ngăn kéo). Không thêm bóng đổ.
 
 > **Quy định hiện hành (chủ dự án yêu cầu):** chỉ lấy kiểu dáng của thiết kế. Không tự thêm, bớt, đổi tên hay đổi thứ tự mục cấp 1:
-> icon Trang chủ · Giới thiệu · Danh mục sản phẩm ▾ · Dịch vụ · Bảng giá · Tin tức · Liên Hệ.
-> Menu con "Danh mục sản phẩm" theo `products.json` (yêu cầu ngày 27/11/2026): Ba chỉ, Sườn, Thịt nạc, Chân giò, Nội tạng, Xương, Khác.
+> icon Trang chủ · Giới thiệu · Dịch vụ · Bảng giá · Tin tức · Liên Hệ.
+> Mục "Danh mục sản phẩm" và menu con đã bỏ khỏi menu (cả thanh menu desktop và ngăn kéo mobile) theo yêu cầu chủ dự án ngày 27/11/2026. Trang `san-pham.html`, `danh-muc-*.html` vẫn còn.
 > Hiển thị mục cấp 1 viết hoa chữ đầu mỗi từ như web cũ. "Dịch vụ" và "Tin tức" không có menu con nên không hiện mũi tên (yêu cầu chủ dự án). Các mục giãn đều trên thanh.
 
 Phần dưới chỉ mô tả những gì có trong `design.jpg`, dùng để tham khảo kiểu dáng:
@@ -186,6 +186,7 @@ Mỗi cột: icon nét xanh lá (khoảng 40px) bên trái, 2 dòng chữ bên p
 - Thẻ "Combo tiết kiệm" có **huy hiệu đỏ `%` mép răng cưa** ở góc trên phải. [Đo] huy hiệu nằm **trong** thẻ, sát mép trên (cách khoảng 2px), không nhô ra ngoài.
 
 ### 6.6 Sản phẩm bán chạy
+> **Đã thay bằng mục "Sản phẩm" hiện đủ 21 sản phẩm, vẫn kiểu thẻ và lưới 5 cột này, không có "Xem tất cả" (chủ dự án yêu cầu 27/11/2026).** Mục 6.5 Danh mục sản phẩm cũng đã bỏ khỏi trang chủ.
 > **Hiện hành:** mô tả dưới đây là theo ảnh thiết kế. Nội dung thật lấy từ `products.json` theo yêu cầu chủ dự án; vẫn 5 cột. JSON không có cờ "bán chạy": đang tạm chọn Ba chỉ có sườn, Nạc vai, Chân giò trước, Tim heo, Gan heo (chờ chủ dự án duyệt). Hàng hết có nút "Hết hàng" bị khóa; giá 0 hiện "Liên hệ".
 
 - Một hàng tiêu đề: H2 bên trái, link **Xem tất cả ›** (đỏ đô) bên phải.

@@ -62,6 +62,8 @@ body > header { position: sticky; top: 0; z-index: 45; background: var(--c-bg); 
 .logo img { margin-right: 5px; }
 .search { position: relative; display: flex; height: 34px; border: 1px solid #cfcfcf; border-radius: 7px; background: #fff; }
 .search input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 11px; font-size: 13px; }
+.search input:focus, .search input:focus-visible { outline: none; }
+.search:focus-within { border-color: #b9a2a3; }
 .search button { width: 44px; margin: 3px 0; padding: 0; border: 0; border-left: 1px solid var(--c-border); background: none; display: grid; place-items: center; font-size: 20px; }
 .search-autocomplete { display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 50; background: #fff; border: 1px solid var(--c-border); border-radius: 8px; overflow: hidden; }
 .search-autocomplete.is-open { display: block; }
@@ -128,10 +130,16 @@ body > header { position: sticky; top: 0; z-index: 45; background: var(--c-bg); 
 .cat > span { display: block; margin-top: 9px; font-size: 17px; font-weight: 700; }
 
 /* ---------- Bán chạy ---------- */
-.best { height: 352px; padding-top: 23px; }
+.best { padding: 23px 0 40px; }
 .best .head { height: 52px; align-items: flex-start; }
 .best .head .more { margin: 8px 5px 0 0; }
 .best__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
+.best__grid > li[hidden] { display: none; }
+.prod-search { flex: 0 1 340px; height: 38px; margin-top: 4px; align-items: center; }
+.prod-search input { height: 100%; font-size: 14px; }
+.prod-search .ic { width: 20px; height: 20px; margin-right: 12px; color: #777; flex: none; }
+.prod-empty { margin: 16px 0 0; padding: 18px; border: 1px dashed var(--c-border); border-radius: 8px; text-align: center; }
+.prod-empty a { color: var(--c-price); font-weight: 700; }
 .prod { height: 252px; background: var(--c-bg-card); border: 1px solid #efedeb; border-radius: 8px; overflow: hidden; }
 .prod:hover { border-color: #ddc3c5; }
 .prod__img { display: block; height: 134px; background: var(--c-bg-image); }
@@ -271,6 +279,8 @@ body > header { position: sticky; top: 0; z-index: 45; background: var(--c-bg); 
   .cats__grid, .best__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .best .head .more { margin-top: 2px; font-size: 14px; }
   .best .head { height: auto; margin-bottom: 16px; }
+  .best .head { flex-wrap: wrap; }
+  .prod-search { flex: 1 1 100%; margin-top: 0; }
   .cat > span { font-size: 15px; }
   .prod { height: auto; padding-bottom: 12px; }
   .prod__img { height: auto; aspect-ratio: 217 / 131; }
