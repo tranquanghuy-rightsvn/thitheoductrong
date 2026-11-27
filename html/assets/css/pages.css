@@ -279,3 +279,6 @@
 .note { margin-top: 24px; padding: 14px 18px; background: var(--c-bg-pink); border-radius: 9px; }
 .prose .note p:first-child { margin-top: 0; }
 .prose .note p:last-child { margin-bottom: 0; }
+
+.qr__paid { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; margin-top: 0; padding: 12px 14px; border: 1px solid var(--c-border); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+.qr__paid input { width: 20px; height: 20px; accent-color: var(--c-green); flex: none; }

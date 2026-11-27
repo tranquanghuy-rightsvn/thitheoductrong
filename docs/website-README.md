@@ -15,7 +15,7 @@ hoặc Live Server của VS Code (mở thư mục `html/` làm gốc).
 
 Mỗi trang nằm trong thư mục riêng: `slug/index.html` (sản phẩm: `products/slug/index.html`), địa chỉ là `/slug/`. Link nội bộ là đường dẫn tương đối kết thúc bằng `/`. Host cần trả `index.html` của thư mục và chuyển `/slug` sang `/slug/` (nginx, Apache, Cloudflare Pages, GitHub Pages mặc định đã làm vậy).
 
-Đưa lên toàn bộ thư mục `html/`, **trừ** `assets/data/` (chứa địa chỉ Apps Script). Tài liệu (file này, nguồn ảnh) nằm ở `docs/`, ngoài website.
+Đưa lên toàn bộ thư mục `html/` (có thể bỏ `assets/data/`: trang không đọc file này). Tài liệu (file này, nguồn ảnh) nằm ở `docs/`, ngoài website.
 
 ## SEO
 

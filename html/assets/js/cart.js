@@ -187,13 +187,21 @@
       document.querySelector('#qr-ready').hidden = !ready;
       document.querySelector('#qr-empty').hidden = ready;
     };
-    image.addEventListener('error', () => showQr(false));
+    image.addEventListener('error', () => { showQr(false); syncPayment(); });
     image.src = new URL(QR.image, ROOT).href;
     ['bank', 'account', 'owner'].forEach((key) => { document.querySelector(`#qr-${key}`).textContent = QR[key]; });
     showQr(true);
   }
+  // Chọn QR (và mã QR đang hiện) thì phải tick "Tôi đã chuyển khoản" mới tạo được đơn.
+  const paid = document.querySelector('#qr-paid');
   const syncPayment = () => {
-    if (qrBox) qrBox.hidden = !form?.querySelector('[aria-controls="qr-box"]').checked;
+    const qr = Boolean(form?.querySelector('[aria-controls="qr-box"]').checked);
+    if (qrBox) qrBox.hidden = !qr;
+    if (paid) {
+      const active = qr && !document.querySelector('#qr-ready').hidden;
+      paid.disabled = !active;
+      paid.required = active;
+    }
   };
   form?.addEventListener('change', syncPayment);
   syncPayment();
@@ -210,7 +218,7 @@
     `Người nhận: ${data.get('name').trim()}`,
     `Điện thoại: ${data.get('phone').trim()}`,
     `Địa chỉ: ${data.get('address').trim()}, ${data.get('ward') || 'Xã Đức Trọng'}, ${document.querySelector('#area').value}`,
-    `Thanh toán: ${data.get('payment')}`,
+    `Thanh toán: ${data.get('payment')}${data.get('paid') ? ` (${data.get('paid')})` : ''}`,
     data.get('note').trim() ? `Ghi chú: ${data.get('note').trim()}` : '',
   ].filter(Boolean).join('\n');
 

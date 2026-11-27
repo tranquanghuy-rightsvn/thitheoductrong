@@ -119,7 +119,7 @@
         <h2 id="h-buyer">Thông tin nhận hàng</h2>
         <p class="cart__note">Website chưa nhận đơn trực tuyến. Điền thông tin để tạo nội dung đơn, sau đó gọi hotline để đặt hàng.</p>
         <form class="contact__form" id="checkout-form" novalidate>
-          <label class="field"><span>Họ tên *</span><input type="text" name="name" aria-label="Họ tên" autocomplete="name" required></label>
+          <label class="field"><span>Tên người nhận *</span><input type="text" name="name" aria-label="Tên người nhận" autocomplete="name" required></label>
           <label class="field"><span>Số điện thoại *</span><input type="tel" name="phone" aria-label="Số điện thoại" autocomplete="tel" inputmode="numeric" pattern="[0-9 .+]{9,15}" required></label>
           <label class="field"><span>Tỉnh</span><input type="text" id="area" value="Tỉnh Lâm Đồng" disabled></label>
           <label class="field"><span>Xã *</span><select name="ward" id="ward" aria-label="Xã" required>
@@ -148,8 +148,8 @@
                   <dt>Tạm tính</dt><dd data-cart-total></dd>
                   <dt>Nội dung chuyển khoản</dt><dd>Số điện thoại đặt hàng</dd>
                 </dl>
+                <label class="qr__paid"><input type="checkbox" name="paid" id="qr-paid" value="Khách báo đã chuyển khoản" aria-label="Xác nhận đã chuyển khoản" disabled> <span>Tôi đã chuyển khoản</span></label>
               </div>
-              <p class="cart__note">Chỉ chuyển khoản sau khi đã gọi <a href="tel:0986380170">0986 380 170</a> để xác nhận đơn, tổng tiền và phí giao hàng nếu có.</p>
             </div>
           </fieldset>
           <button type="submit" class="btn-primary">Tạo đơn hàng <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></button>

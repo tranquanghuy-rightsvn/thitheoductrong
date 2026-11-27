@@ -7,7 +7,7 @@
 - Giờ mở cửa: 5:00 - 19:00 hằng ngày
 - Khu vực giao hàng: Xã Đức Trọng, Xã Hiệp Thạnh, Xã Tân Hội, Xã Tà Hine, Xã Tà Thu, Xã Ninh Gia (tỉnh Lâm Đồng)
 - Cách đặt hàng: thêm sản phẩm vào giỏ trên website (bước 0,5 kg), tạo và sao chép nội dung đơn, rồi gọi hotline để xác nhận. Website chưa tự gửi đơn.
-- Thanh toán: tiền mặt khi nhận hàng hoặc chuyển khoản QR sau khi đã xác nhận đơn.
+- Thanh toán: tiền mặt khi nhận hàng, hoặc chuyển khoản qua mã QR ở trang Thanh toán (phải tick "Tôi đã chuyển khoản" mới tạo được đơn), sau đó gọi hotline xác nhận.
 - Giá trên website là giá bán lẻ theo kg; đơn số lượng lớn gọi hotline để trao đổi.
 
 ## Trang chính
