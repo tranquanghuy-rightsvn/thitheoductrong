@@ -110,6 +110,15 @@
 <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="../">Trang chủ</a></li><li><a href="../gio-hang/">Giỏ hàng</a></li><li aria-current="page">Thanh toán</li></ol></nav>
 <div class="wrap page">
   <h1>Thanh toán</h1>
+  <section class="panel cart__result" id="order-done" aria-labelledby="h-done" tabindex="-1" hidden>
+    <h2 id="h-done">Đã nhận đơn hàng</h2>
+    <p>Mã đơn của bạn: <b id="order-code"></b>. Cửa hàng sẽ gọi lại số <b id="order-phone"></b> để xác nhận đơn và hẹn giờ giao.</p>
+    <p>Cần gấp, vui lòng gọi <a href="tel:0986380170"><b>0986 380 170</b></a> và đọc mã đơn.</p>
+    <div class="cart__actions">
+      <a class="btn-outline" href="../san-pham/">Tiếp tục mua hàng</a>
+      <a class="btn-primary" href="tel:0986380170">Gọi cửa hàng <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+    </div>
+  </section>
   <div class="empty" data-cart-empty hidden>
     <p>Giỏ hàng đang trống.</p>
     <a class="btn-primary" href="../san-pham/">Xem sản phẩm <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
@@ -119,7 +128,7 @@
     <div>
       <section class="panel" aria-labelledby="h-buyer">
         <h2 id="h-buyer">Thông tin nhận hàng</h2>
-        <p class="cart__note">Website chưa nhận đơn trực tuyến. Điền thông tin để tạo nội dung đơn, sau đó gọi hotline để đặt hàng.</p>
+        <p class="cart__note">Điền thông tin rồi bấm Đặt hàng. Cửa hàng sẽ gọi lại để xác nhận đơn và hẹn giờ giao.</p>
         <form class="contact__form" id="checkout-form" novalidate>
           <label class="field"><span>Tên người nhận *</span><input type="text" name="name" aria-label="Tên người nhận" autocomplete="name" required></label>
           <label class="field"><span>Số điện thoại *</span><input type="tel" name="phone" aria-label="Số điện thoại" autocomplete="tel" inputmode="numeric" pattern="[0-9 .+]{9,15}" required></label>
@@ -154,18 +163,10 @@
               </div>
             </div>
           </fieldset>
-          <button type="submit" class="btn-primary">Tạo đơn hàng <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <button type="submit" class="btn-primary">Đặt hàng <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
           <p class="form-message" role="alert" hidden></p>
         </form>
-      </section>
-      <section class="panel cart__result" id="order-result" aria-labelledby="h-result" tabindex="-1" hidden>
-        <h2 id="h-result">Đơn hàng chưa được gửi</h2>
-        <p>Sao chép nội dung dưới đây, rồi gọi <b>0986 380 170</b> để đặt hàng. Giỏ hàng vẫn được giữ lại.</p>
-        <textarea id="order-text" aria-label="Nội dung đơn hàng" rows="10" readonly></textarea>
-        <div class="cart__actions">
-          <button type="button" class="btn-outline" id="order-copy">Sao chép đơn hàng</button>
-          <a class="btn-primary" href="tel:0986380170">Gọi đặt hàng <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
-        </div>
       </section>
     </div>
     <section class="panel cart__side" aria-labelledby="h-summary">

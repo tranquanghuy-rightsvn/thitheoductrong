@@ -1,0 +1,5 @@
+/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Referrer-Policy: no-referrer
+/vendor/*
+  X-Robots-Tag: noindex, nofollow

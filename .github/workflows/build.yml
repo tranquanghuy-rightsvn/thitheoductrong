@@ -1,0 +1,57 @@
+name: Build site tĩnh từ data/
+
+# Chỉ trigger ở đúng file LUÔN là commit CHỐT của một thao tác trong trang quản trị — KHÔNG theo
+# cả thư mục data/**. Một lần Lưu sinh nhiều commit liên tiếp (ảnh -> chi tiết bài -> danh
+# sách tổng); trigger theo thư mục sẽ build ngay từ commit ĐẦU (lúc danh sách chưa cập nhật).
+#   data/products.json -> commit chốt của Lưu/Xoá sản phẩm (1 file duy nhất)
+#   data/posts.json    -> commit chốt của Lưu/Xoá bài viết (Code.js ghi SAU CÙNG)
+on:
+  push:
+    branches: [master]
+    paths:
+      - "data/products.json"
+      - "data/posts.json"
+      - "templates/**"
+      - "scripts/build.py"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# Hai lần Lưu sát nhau: job sau đợi job trước xong rồi chạy trên dữ liệu mới nhất.
+concurrency:
+  group: build-html
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build html/ từ data/ + templates/
+        run: python3 scripts/build.py
+
+      # build.py chỉ ghi vào html/. -A để stage cả file bị build xoá (trang mồ côi).
+      # Lấy bản mới nhất trước khi push: trong lúc build, trang quản trị có thể vừa ghi thêm ảnh.
+      - name: Commit html/ đã build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A html/
+          git diff --cached --quiet && echo "Không có thay đổi để commit." && exit 0
+          git commit -m "CI: build html từ data/"
+          for i in 1 2 3; do
+            git pull --rebase origin master && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      # KHÔNG có bước deploy: Cloudflare đã nối repo này, tự deploy khi có commit mới trên master.
+      # Không tự trigger vòng lặp vì commit của CI chỉ đụng html/, không đụng data/.

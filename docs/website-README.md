@@ -29,7 +29,7 @@ Tên miền: `https://thitheoductrong.vn`. Mỗi trang có khối `<!-- seo --> 
     ├── products/<slug>/index.html  21 trang chi tiết
     ├── sitemap.xml, robots.txt, llms.txt
     └── assets/
-        ├── data/products.json           nguồn sản phẩm (HTML viết sẵn, không tự đọc file này)
+        ├── data/products.json           bản sao công khai do scripts/build.py sinh (nguồn thật: data/products.json ở gốc repo)
         ├── css/
         │   ├── fonts.css                @font-face (font lưu sẵn trong máy)
         │   ├── components/carousel.css  carousel
@@ -40,7 +40,9 @@ Tên miền: `https://thitheoductrong.vn`. Mỗi trang có khối `<!-- seo --> 
         └── fonts/
 
 Giữ thứ tự CSS: carousel → home → pages.
-Header, menu, footer được chép vào từng trang: sửa phải sửa đủ 45 trang.
+Header, menu, footer được chép vào từng trang: sửa phải sửa đủ các trang, kể cả 2 khung `templates/product.html`, `templates/post.html`.
+
+**Trang quản trị (CMS):** sản phẩm, tin tức, đơn hàng quản lý ở `https://thitheoductrong.vn/admin/`. Sản phẩm và tin tức nằm trong `data/`, `scripts/build.py` sinh lại trang chi tiết và các vùng danh sách (chạy tự động trên GitHub Actions). Quy tắc đầy đủ, file nào được sửa tay: xem `GAS.md`.
 Các file CSS khác trong `assets/css/` thuộc giao diện cũ, hiện không trang nào nạp.
 
 Các mục bên dưới được viết cho bản chuyển đổi ban đầu; phần nói về giao diện có thể đã cũ.
@@ -66,8 +68,9 @@ Nội dung nằm sẵn trong HTML, trừ giỏ hàng và nội dung đơn do `ca
 
 ## Khác với trang gốc
 
-- Form **chưa gửi dữ liệu đi đâu**: người dùng chỉ thấy thông báo gọi hotline.
-  Nối API của bạn trong `assets/js/forms.js`. Captcha đã bỏ vì cần máy chủ PHP gốc,
+- Trang Thanh toán gửi đơn về trang quản trị (`ORDER_API` trong `assets/js/cart.js`, xem `GAS.md` mục IV).
+- Form đăng ký tư vấn / liên hệ **chưa gửi dữ liệu đi đâu**: người dùng chỉ thấy thông báo gọi hotline.
+  Nối API trong `assets/js/forms.js`. Captcha đã bỏ vì cần máy chủ PHP gốc,
   nên khi nối API cần thêm biện pháp chống spam.
 - Một số liên kết tin tức vẫn trỏ về thitheogiasi.com.
 - Nút "Xem thêm" ở trang sản phẩm đã được thay bằng cách hiện sẵn đủ sản phẩm.
@@ -87,4 +90,4 @@ Mỗi sản phẩm có thêm tên gọi khác để tìm kiếm (không hiển t
 - 21 link gợi ý trong ô tìm kiếm ở header của **mọi trang** (`.search-autocomplete > a`);
 - 21 thẻ sản phẩm ở trang chủ (`#prod-grid > li.prod`).
 
-Ví dụ Ba chỉ có sườn: `thịt ba chỉ, ba rọi, thịt ba rọi, ...`. Tìm kiếm không phân biệt dấu, hoa thường; gõ nhiều từ thì phải khớp đủ các từ. Đổi tên gọi của một sản phẩm thì phải sửa ở tất cả các trang. Tránh đưa vào tên gọi những từ làm sản phẩm ra sai kết quả (vd "không xương" khiến gõ "xương" ra cả ba chỉ).
+Ví dụ Ba chỉ có sườn: `thịt ba chỉ, ba rọi, thịt ba rọi, ...`. Tìm kiếm không phân biệt dấu, hoa thường; gõ nhiều từ thì phải khớp đủ các từ. Tên gọi khác sửa trong trang quản trị (ô "Tên gọi khác để tìm kiếm"), build tự cập nhật mọi trang. Tránh đưa vào tên gọi những từ làm sản phẩm ra sai kết quả (vd "không xương" khiến gõ "xương" ra cả ba chỉ).

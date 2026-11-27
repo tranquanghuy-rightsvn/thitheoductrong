@@ -6,8 +6,8 @@
 - Hotline đặt hàng: 0986 380 170
 - Giờ mở cửa: 5:00 - 19:00 hằng ngày
 - Khu vực giao hàng: Xã Đức Trọng, Xã Hiệp Thạnh, Xã Tân Hội, Xã Tà Hine, Xã Tà Thu, Xã Ninh Gia (tỉnh Lâm Đồng)
-- Cách đặt hàng: thêm sản phẩm vào giỏ trên website (bước 0,5 kg), tạo và sao chép nội dung đơn, rồi gọi hotline để xác nhận. Website chưa tự gửi đơn.
-- Thanh toán: tiền mặt khi nhận hàng, hoặc chuyển khoản qua mã QR ở trang Thanh toán (phải tick "Tôi đã chuyển khoản" mới tạo được đơn), sau đó gọi hotline xác nhận.
+- Cách đặt hàng: thêm sản phẩm vào giỏ trên website (bước 0,5 kg), điền thông tin ở trang Thanh toán rồi bấm Đặt hàng; đơn được gửi thẳng tới cửa hàng kèm mã đơn và cửa hàng gọi lại để xác nhận. Cũng có thể gọi hotline để đặt.
+- Thanh toán: tiền mặt khi nhận hàng, hoặc chuyển khoản qua mã QR ở trang Thanh toán (phải tick "Tôi đã chuyển khoản" mới đặt được hàng).
 - Giá trên website là giá bán lẻ theo kg; đơn số lượng lớn gọi hotline để trao đổi.
 
 ## Trang chính
@@ -20,8 +20,8 @@
 - [Đối Tác Hợp Tác Bán Hàng](https://thitheoductrong.vn/doi-tac-hop-tac-ban-hang/): Thông tin đối tác hợp tác bán hàng cùng Thịt Heo Đức Trọng tại Đức Trọng, Lâm Đồng. Liên hệ hotline 0986 380 170 để trao đổi chi tiết.
 - [Giới thiệu về Thịt Heo Đức Trọng](https://thitheoductrong.vn/gioi-thieu/): Giới thiệu Thịt Heo Đức Trọng: cửa hàng thịt heo tươi tại Tổ 9 Thôn An Ninh, Hiệp Thạnh, Lâm Đồng, mở cửa 5:00 - 19:00 hằng ngày, giao nhanh tại Đức Trọng.
 - [Hợp Tác Bán Hàng](https://thitheoductrong.vn/hop-tac-ban-hang/): Hợp tác bán hàng cùng Thịt Heo Đức Trọng, cửa hàng thịt heo tươi tại Hiệp Thạnh, Lâm Đồng. Gọi hotline 0986 380 170 để trao đổi số lượng và lịch giao.
-- [Hướng Dẫn Đặt Hàng](https://thitheoductrong.vn/huong-dan-dat-hang/): Hướng dẫn đặt thịt heo tươi tại Thịt Heo Đức Trọng: chọn sản phẩm, tạo đơn trên website, gọi hotline 0986 380 170 xác nhận và nhận hàng tại Đức Trọng, Lâm Đồng.
-- [Hướng Dẫn Mua Hàng Qua Website](https://thitheoductrong.vn/huong-dan-mua-hang-qua-website/): Các bước mua thịt heo qua website Thịt Heo Đức Trọng: thêm vào giỏ theo bước 0,5 kg, tạo đơn, sao chép và gọi hotline xác nhận. Giao tại Đức Trọng, Lâm Đồng.
+- [Hướng Dẫn Đặt Hàng](https://thitheoductrong.vn/huong-dan-dat-hang/): Hướng dẫn đặt thịt heo tươi tại Thịt Heo Đức Trọng: chọn sản phẩm, đặt hàng trên website hoặc gọi hotline 0986 380 170, nhận hàng tại Đức Trọng, Lâm Đồng.
+- [Hướng Dẫn Mua Hàng Qua Website](https://thitheoductrong.vn/huong-dan-mua-hang-qua-website/): Các bước mua thịt heo qua website Thịt Heo Đức Trọng: thêm vào giỏ theo bước 0,5 kg, điền thông tin và bấm Đặt hàng, cửa hàng gọi lại xác nhận. Giao tại Đức Trọng, Lâm Đồng.
 - [Thịt Heo Đức Trọng](https://thitheoductrong.vn/): Thịt Heo Đức Trọng: thịt heo tươi, nguồn gốc rõ ràng, giao hàng nhanh tại Đức Trọng, Lâm Đồng và khu vực lân cận. Đặt hàng: 0986 380 170.
 - [Liên hệ](https://thitheoductrong.vn/lien-he/): Liên hệ Thịt Heo Đức Trọng: hotline 0986 380 170, Tổ 9 Thôn An Ninh, Hiệp Thạnh, Lâm Đồng, mở cửa 5:00 - 19:00 hằng ngày. Đặt thịt heo tươi tại Đức Trọng.
 - [Sản phẩm](https://thitheoductrong.vn/san-pham/): Thịt heo tươi tại Thịt Heo Đức Trọng: ba chỉ, sườn, nạc vai, thịt đùi, chân giò, nội tạng, xương. Bán lẻ theo kg, giá niêm yết, giao nhanh tại Đức Trọng, Lâm Đồng.

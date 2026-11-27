@@ -1,9 +1,10 @@
-// Giỏ hàng và thanh toán. Lưu trong trình duyệt (localStorage), chưa có máy chủ nhận đơn.
+// Giỏ hàng và thanh toán. Giỏ lưu trong trình duyệt (localStorage); bấm Đặt hàng thì đơn được gửi
+// về trang quản trị (ORDER_API bên dưới), máy chủ tự tính lại tiền theo bảng giá.
 (() => {
   // [slug, tên, giá VND/kg (0 = Liên hệ), tồn kho kg (0 = hết hàng)]
-  // Chép từ assets/data/products.json: đổi JSON phải sửa cả danh sách này.
+  // Danh sách do scripts/build.py sinh từ data/products.json - KHÔNG sửa tay (build lại sẽ ghi đè).
   const CATALOG = [
-    ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 10],
+    ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 20],
     ['ba-chi-rut-suon', 'Ba chỉ rút sườn', 155000, 20],
     ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 20],
     ['nac-vai', 'Nạc vai', 120000, 20],
@@ -161,10 +162,11 @@
     document.querySelectorAll('[data-cart-empty]').forEach((node) => { node.hidden = items.length > 0; });
   };
 
-  // ---------- Tạo nội dung đơn ----------
+  // ---------- Gửi đơn ----------
+  // Địa chỉ nhận đơn của trang quản trị. Đổi khi triển khai lại trang quản trị ra địa chỉ mới (xem GAS.md).
+  const ORDER_API = 'https://script.google.com/macros/s/AKfycbyxity_xokKxAfFCZYomxDP4fo2UMNOws2sGdrSU2a6aTCg_x9SKj978Ym92D5Q_MG5/exec';
   const form = document.querySelector('#checkout-form');
-  const result = document.querySelector('#order-result');
-  const orderText = document.querySelector('#order-text');
+  const done = document.querySelector('#order-done');
 
   // ---------- Thanh toán bằng QR ----------
   // Chỉ điền tài khoản THẬT của chủ cửa hàng. Thiếu một mục thì trang hiện "đang được cập nhật".
@@ -207,49 +209,73 @@
   syncPayment();
   window.addEventListener('pageshow', syncPayment); // trình duyệt có thể khôi phục lựa chọn cũ
 
-  // Thông tin hoặc giỏ thay đổi thì nội dung đơn đã tạo không còn đúng.
-  const dropResult = () => { if (result) result.hidden = true; };
-  const refresh = () => { dropResult(); render(); };
+  const refresh = () => render();
 
-  const buildOrder = (data, items) => [
-    'ĐƠN ĐẶT HÀNG – Thịt Heo Đức Trọng',
-    ...items.map((item, index) => `${index + 1}. ${item.name} × ${kg(item.qty)}: ${item.price ? money(item.amount) : 'Liên hệ'}`),
-    `Tạm tính: ${totalText(items)} (chưa gồm phí giao hàng nếu có)`,
-    `Người nhận: ${data.get('name').trim()}`,
-    `Điện thoại: ${data.get('phone').trim()}`,
-    `Địa chỉ: ${data.get('address').trim()}, ${data.get('ward') || 'Xã Đức Trọng'}, ${document.querySelector('#area').value}`,
-    `Thanh toán: ${data.get('payment')}${data.get('paid') ? ` (${data.get('paid')})` : ''}`,
-    data.get('note').trim() ? `Ghi chú: ${data.get('note').trim()}` : '',
-  ].filter(Boolean).join('\n');
-
-  form?.addEventListener('submit', (event) => {
+  let sending = false;
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (sending) return;
     const message = form.querySelector('.form-message');
     const invalid = [...form.elements].find((field) => field.willValidate
       && (!field.checkValidity() || (field.required && !field.value.trim())));
     message.hidden = !invalid;
     if (invalid) {
-      dropResult();
       message.textContent = `Vui lòng kiểm tra lại: ${invalid.getAttribute('aria-label')}.`;
       invalid.focus();
       return;
     }
     const items = lines();
     if (!items.length) { refresh(); return; }
-    // Khi có API nhận đơn: gửi bằng fetch() tại đây, chỉ báo thành công khi máy chủ xác nhận.
-    orderText.value = buildOrder(new FormData(form), items);
-    result.hidden = false;
-    result.focus();
-  });
-  form?.addEventListener('input', dropResult);
-
-  document.querySelector('#order-copy')?.addEventListener('click', async () => {
+    const data = new FormData(form);
+    const payload = {
+      formType: 'order',
+      name: data.get('name').trim(),
+      phone: data.get('phone').trim(),
+      ward: data.get('ward') || 'Xã Đức Trọng',
+      address: data.get('address').trim(),
+      note: data.get('note').trim(),
+      payment: data.get('payment'),
+      paid: Boolean(data.get('paid')),
+      // Chỉ gửi mã sản phẩm + số kg; máy chủ tự tính tiền theo bảng giá hiện hành.
+      items: items.map((item) => ({ slug: item.slug, qty: item.qty })),
+      _hp: data.get('_hp') || '',
+    };
+    const button = form.querySelector('[type="submit"]');
+    const label = button.innerHTML;
+    sending = true;
+    button.disabled = true;
+    button.textContent = 'Đang gửi đơn...';
     try {
-      await navigator.clipboard.writeText(orderText.value);
-      notify(`Đã sao chép. Đơn chưa được gửi, vui lòng gọi ${HOTLINE}.`);
-    } catch {
-      orderText.select();
-      notify('Chưa sao chép tự động được. Nội dung đã được bôi đen, hãy sao chép thủ công.');
+      // text/plain (không phải application/json): giữ là "simple request", không có preflight OPTIONS.
+      const res = await fetch(ORDER_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      const reply = await res.json();
+      if (!reply.ok) throw new Error(reply.error || 'Gửi đơn không thành công');
+      save({});
+      render();
+      form.reset();
+      syncPayment();
+      document.querySelectorAll('[data-cart-empty]').forEach((node) => { node.hidden = true; });
+      if (done) {
+        done.querySelector('#order-code').textContent = reply.code || '(đang cập nhật)';
+        done.querySelector('#order-phone').textContent = payload.phone;
+        done.hidden = false;
+        done.focus();
+        done.scrollIntoView({ block: 'start' });
+      }
+    } catch (error) {
+      console.error('Gửi đơn thất bại:', error);
+      message.hidden = false;
+      message.textContent = error instanceof TypeError
+        ? `Chưa gửi được đơn do lỗi mạng. Vui lòng thử lại, hoặc gọi ${HOTLINE} để đặt hàng.`
+        : `${error.message} Nếu vẫn lỗi, vui lòng gọi ${HOTLINE} để đặt hàng.`;
+    } finally {
+      sending = false;
+      button.disabled = false;
+      button.innerHTML = label;
     }
   });
 
