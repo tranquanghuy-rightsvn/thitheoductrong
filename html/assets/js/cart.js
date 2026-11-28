@@ -347,30 +347,89 @@
   const done = document.querySelector('#order-done');
 
   // ---------- Thanh toán bằng QR ----------
-  // Tài khoản THẬT của chủ cửa hàng (ảnh VietQR xuất từ app VietinBank). Thiếu một mục thì trang
-  // hiện "đang được cập nhật". Đổi tài khoản: thay ảnh + 3 dòng chữ bên dưới.
+  // Tài khoản THẬT của chủ cửa hàng. Mã VietQR tạo động qua img.vietqr.io: tự điền số tiền + nội dung
+  // chuyển khoản = mã đơn. Dịch vụ lỗi thì quay về ảnh VietQR tĩnh (không có số tiền) xuất từ app.
   const QR = {
-    demo: false,
+    bin: '970415', // mã ngân hàng VietinBank theo chuẩn VietQR (NAPAS)
     image: 'assets/images/qr-vietinbank.webp',
     bank: 'VietinBank – CN Lâm Đồng – PGD Đức Trọng',
     account: '102874031778',
     owner: 'DOAN VAN LAM',
   };
 
+  // Mã đơn 4 ký tự: 2 chữ + 2 số, bỏ ký tự dễ nhầm (0, 1, I, L, O). Tạo sẵn trước khi đặt để
+  // in vào mã QR; giữ trong sessionStorage để tải lại trang (lỡ đã chuyển khoản) vẫn đúng mã.
+  // Máy chủ dùng đúng mã này (GAS.md mục IV), chỉ đổi khi trùng đơn cũ.
+  const CODE_KEY = 'ductrong-order-code';
+  const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+  const DIGITS = '23456789';
+  const pick = (chars) => chars[crypto.getRandomValues(new Uint32Array(1))[0] % chars.length];
+  const newCode = () => pick(LETTERS) + pick(LETTERS) + pick(DIGITS) + pick(DIGITS);
+  const CODE_RE = new RegExp(`^[${LETTERS}]{2}[${DIGITS}]{2}$`);
+  let orderCode = '';
+  try { orderCode = sessionStorage.getItem(CODE_KEY) || ''; } catch { /* bộ nhớ bị chặn */ }
+  const setCode = (code) => {
+    orderCode = code;
+    try { sessionStorage.setItem(CODE_KEY, code); } catch { /* chỉ giữ trong trang này */ }
+  };
+  if (!CODE_RE.test(orderCode)) setCode(newCode());
+
   const qrBox = document.querySelector('#qr-box');
-  if (qrBox && [QR.image, QR.bank, QR.account, QR.owner].every(Boolean)) {
-    document.querySelector('#qr-demo').hidden = !QR.demo;
-    const image = document.querySelector('#qr-img');
-    // Ảnh lỗi thì quay về thông báo, không hiện thông tin thiếu mã.
+  const qrImage = document.querySelector('#qr-img');
+  let qrFallback = false;
+  // Số tiền chỉ điền khi mọi món đều có giá (giá "Liên hệ" thì để khách tự nhập).
+  const updateQr = () => {
+    if (!qrImage) return;
+    const items = lines();
+    const amount = items.length && items.every((item) => item.price) ? subtotal(items) : 0;
+    document.querySelector('#qr-code').textContent = orderCode;
+    if (qrFallback) return;
+    const params = new URLSearchParams({ addInfo: orderCode, accountName: QR.owner });
+    if (amount) params.set('amount', String(amount));
+    const src = `https://img.vietqr.io/image/${QR.bin}-${QR.account}-compact2.png?${params}`;
+    if (qrImage.getAttribute('src') !== src) qrImage.src = src;
+  };
+  if (qrBox && qrImage) {
     const showQr = (ready) => {
       document.querySelector('#qr-ready').hidden = !ready;
       document.querySelector('#qr-empty').hidden = ready;
     };
-    image.addEventListener('error', () => { showQr(false); syncPayment(); });
-    image.src = new URL(QR.image, ROOT).href;
+    qrImage.addEventListener('error', () => {
+      if (!qrFallback) { // VietQR động lỗi -> ảnh tĩnh; khách tự nhập số tiền + nội dung
+        qrFallback = true;
+        document.querySelector('#qr-static-note').hidden = false;
+        qrImage.src = new URL(QR.image, ROOT).href;
+        return;
+      }
+      showQr(false);
+      syncPayment();
+    });
     ['bank', 'account', 'owner'].forEach((key) => { document.querySelector(`#qr-${key}`).textContent = QR[key]; });
     showQr(true);
   }
+
+  // ---------- Nhớ thông tin người nhận ----------
+  // Đặt thành công thì lưu tên, SĐT, xã, địa chỉ vào máy khách; lần sau tự điền sẵn.
+  const CUSTOMER_KEY = 'ductrong-customer';
+  const CUSTOMER_FIELDS = ['name', 'phone', 'ward', 'address'];
+  const fillCustomer = () => {
+    if (!form) return;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY)) || {}; } catch { /* bộ nhớ bị chặn hoặc dữ liệu hỏng */ }
+    CUSTOMER_FIELDS.forEach((key) => {
+      const field = form.elements[key];
+      const value = typeof saved[key] === 'string' ? saved[key] : '';
+      if (!field || !value || field.value.trim() && field.tagName !== 'SELECT') return;
+      if (field.tagName === 'SELECT' && ![...field.options].some((option) => option.value === value)) return;
+      field.value = value;
+    });
+  };
+  const saveCustomer = (payload) => {
+    const data = Object.fromEntries(CUSTOMER_FIELDS.map((key) => [key, payload[key]]));
+    try { localStorage.setItem(CUSTOMER_KEY, JSON.stringify(data)); } catch { /* bỏ qua */ }
+  };
+  fillCustomer();
+
   // Chọn QR (và mã QR đang hiện) thì phải tick "Tôi đã chuyển khoản" mới tạo được đơn.
   const paid = document.querySelector('#qr-paid');
   const syncPayment = () => {
@@ -386,7 +445,7 @@
   syncPayment();
   window.addEventListener('pageshow', syncPayment); // trình duyệt có thể khôi phục lựa chọn cũ
 
-  const refresh = () => render();
+  const refresh = () => { render(); updateQr(); };
 
   let sending = false;
   form?.addEventListener('submit', async (event) => {
@@ -412,6 +471,7 @@
       address: data.get('address').trim(),
       note: data.get('note').trim(),
       payment: data.get('payment'),
+      code: orderCode,
       paid: Boolean(data.get('paid')),
       // Chỉ gửi mã sản phẩm + số kg; máy chủ tự tính tiền theo bảng giá hiện hành.
       items: items.map((item) => ({ slug: item.slug, qty: item.qty })),
@@ -433,9 +493,12 @@
       // Máy chủ trả số kg còn lại mới nhất: cập nhật nhãn và giới hạn giỏ (kể cả khi bị từ chối vì vượt tồn kho).
       if (reply.stock) updateStock(reply.stock);
       if (!reply.ok) throw new Error(reply.error || 'Gửi đơn không thành công');
+      saveCustomer(payload);
+      setCode(newCode()); // đơn sau dùng mã mới
       save({});
-      render();
       form.reset();
+      fillCustomer();
+      refresh();
       syncPayment();
       document.querySelectorAll('[data-cart-empty]').forEach((node) => { node.hidden = true; });
       if (done) {
@@ -460,7 +523,7 @@
 
   document.querySelector('#cart-clear')?.addEventListener('click', () => { save({}); refresh(); });
 
-  render();
+  refresh();
   applyStock();
   window.addEventListener('storage', (event) => { if (event.key === KEY) refresh(); });
   window.addEventListener('pageshow', (event) => { if (event.persisted) refresh(); });

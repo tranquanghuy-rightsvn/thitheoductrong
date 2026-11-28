@@ -99,7 +99,15 @@ Toàn bộ nằm trong **1 file `data/products.json`** = `{categories, products}
 - Giỏ hàng (`cart.js`): bấm "Thêm vào giỏ" mở popup chọn kg (ô nhập nhận 1,5/1.5, tối đa 1 số
   lẻ; nút ± 0,5 kg; gợi ý 0,5 / 1 / 2 kg; tạm tính; báo lỗi số không hợp lệ / "Chỉ còn X kg").
   Chưa có số kg sống thì hiện "Còn hàng" và tạm cho tối đa 500 kg (máy chủ vẫn chặn lúc đặt).
-- Rate-limit 30 giây/SĐT. Mã đơn `DH<yyMMdd>-<NN>` (đếm trong ngày, có LockService).
+- Rate-limit 30 giây/SĐT. Mã đơn 4 ký tự: 2 chữ + 2 số, không dùng 0/1/I/L/O (vd `KM47`).
+  Trang thanh toán tạo sẵn mã (giữ trong sessionStorage `ductrong-order-code`) và gửi lên `code`;
+  máy chủ dùng đúng mã đó nếu hợp lệ và chưa có trong `Orders`, ngược lại tự tạo mã khác (đơn
+  chuyển khoản thì ghi "nội dung CK: <mã cũ>" vào cột `paid`). Đơn cũ giữ mã `DH<yyMMdd>-<NN>`.
+- VietQR động: `img.vietqr.io/image/970415-<STK>-compact2.png?amount=&addInfo=<mã đơn>` — tự điền
+  số tiền tạm tính (bỏ trống nếu giỏ có món giá "Liên hệ") và nội dung = mã đơn. Dịch vụ lỗi thì
+  hiện ảnh tĩnh `assets/images/qr-vietinbank.webp` kèm lời nhắc tự nhập số tiền + nội dung.
+- Đặt thành công thì lưu tên, SĐT, xã, địa chỉ vào localStorage `ductrong-customer` trên máy
+  khách; lần sau tự điền sẵn (không gửi đi đâu ngoài đơn hàng).
 - Lưu sheet `Orders`, KHÔNG bao giờ ghi lên GitHub. Gửi email tới `NOTIFY_EMAIL` (lỗi/thiếu cấu
   hình không làm hỏng đơn đã lưu). Dùng chung quota 100 mail/ngày với OTP.
 - Khách thấy khung "Đã nhận đơn hàng" + mã đơn; giỏ được xoá. Không còn bước "Sao chép đơn hàng".

@@ -150,14 +150,14 @@
             <div class="qr" id="qr-box" hidden>
               <p id="qr-empty">Mã QR đang được cập nhật. Vui lòng gọi <a href="tel:0986380170">0986 380 170</a> để nhận thông tin chuyển khoản.</p>
               <div class="qr__ready" id="qr-ready" hidden>
-                <p class="qr__demo" id="qr-demo" hidden><strong>Dữ liệu demo – vui lòng không chuyển tiền.</strong> Mã và tài khoản dưới đây chỉ để xem thử giao diện.</p>
-                <img class="qr__img" id="qr-img" width="885" height="760" alt="Mã VietQR chuyển khoản VietinBank">
+                <p class="qr__demo" id="qr-static-note" hidden>Mã QR chưa có sẵn số tiền: vui lòng nhập số tiền tạm tính và nội dung là mã đơn bên dưới.</p>
+                <img class="qr__img" id="qr-img" width="540" height="640" alt="Mã VietQR chuyển khoản VietinBank, đã điền sẵn số tiền và mã đơn">
                 <dl class="qr__info">
                   <dt>Ngân hàng</dt><dd id="qr-bank"></dd>
                   <dt>Số tài khoản</dt><dd id="qr-account"></dd>
                   <dt>Chủ tài khoản</dt><dd id="qr-owner"></dd>
                   <dt>Tạm tính</dt><dd data-cart-total></dd>
-                  <dt>Nội dung chuyển khoản</dt><dd>Số điện thoại đặt hàng</dd>
+                  <dt>Nội dung chuyển khoản (mã đơn)</dt><dd id="qr-code"></dd>
                 </dl>
                 <label class="qr__paid"><input type="checkbox" name="paid" id="qr-paid" value="Khách báo đã chuyển khoản" aria-label="Xác nhận đã chuyển khoản" disabled> <span>Tôi đã chuyển khoản</span></label>
               </div>
