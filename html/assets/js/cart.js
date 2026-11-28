@@ -6,7 +6,7 @@
   const CATALOG = [
     ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 20],
     ['ba-chi-rut-suon', 'Ba chỉ rút sườn', 155000, 20],
-    ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 20],
+    ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 0],
     ['nac-vai', 'Nạc vai', 120000, 20],
     ['thit-dui', 'Thịt đùi', 120000, 20],
     ['ma-heo', 'Má heo', 140000, 20],
