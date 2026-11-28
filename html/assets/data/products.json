@@ -43,8 +43,8 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 0,
-      "inStock": false,
+      "stock": 20,
+      "inStock": true,
       "image": "assets/images/products/ba-chi-co-suon.webp",
       "url": null,
       "imageCredit": {
