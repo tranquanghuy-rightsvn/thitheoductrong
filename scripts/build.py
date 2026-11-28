@@ -111,9 +111,6 @@ def in_stock(p):
     return stock_kg(p) > 0
 
 
-def kg_text(n):
-    return f'{n:,}'.replace(',', ' ').replace('.', ',').replace(' ', '.') + ' kg'
-
 
 def load_post(slug):
     return json.load(open(os.path.join(ROOT, 'data/news', slug + '.json'), encoding='utf-8'))
@@ -127,10 +124,11 @@ ICON_CHECK = '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></sv
 
 
 def stock_label(p, cls):
-    """Nhãn tồn kho: "Còn 25 kg" hoặc "Hết hàng". cart.js cập nhật lại theo data-stock."""
+    """Nhãn còn/hết in sẵn (cho Google và lúc chưa tải xong). cart.js thay bằng "Còn X kg" / "Hết
+    hàng" theo tồn kho sống từ trang quản trị (data-stock)."""
     if not in_stock(p):
         return f'<p class="{cls} stock is-out" data-stock="{esc(p["slug"])}">Hết hàng</p>'
-    return f'<p class="{cls} stock" data-stock="{esc(p["slug"])}">Còn {kg_text(stock_kg(p))}</p>'
+    return f'<p class="{cls} stock" data-stock="{esc(p["slug"])}">Còn hàng</p>'
 
 
 def add_button(p, indent):
@@ -232,7 +230,7 @@ def product_main(p):
     img = f'{pre}{esc(p["image"])}'
     alt = esc(p['name']) + (' (ảnh minh họa)' if (p.get('imageCredit') or {}).get('illustrative') else '')
     slides = ''.join(f'<div class="carousel__slide"><ul>{prod_item_li(q, pre, "../" + q["slug"] + "/")}</ul></div>' for q in related_products(p))
-    stock = f'<span class="stock" data-stock="{esc(p["slug"])}">Còn {kg_text(stock_kg(p))}</span>' if in_stock(p) \
+    stock = f'<span class="stock" data-stock="{esc(p["slug"])}">Còn hàng</span>' if in_stock(p) \
         else f'<span class="stock is-out" data-stock="{esc(p["slug"])}">Hết hàng</span>'
     return (f'<nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="{pre}">Trang chủ</a></li><li><a href="{pre}san-pham/">Sản phẩm</a></li><li aria-current="page">{esc(p["name"])}</li></ol></nav>\n'
             f'<div class="wrap page">\n'
@@ -350,8 +348,9 @@ def build_lists():
         depth = os.path.relpath(f, H).count('/')
         patch(f, r'(<div class="search-autocomplete">\n).*?(\n        </div>)', search_links('../' * depth), 'ô tìm kiếm')
 
-    # Danh mục trong cart.js: [slug, tên, giá/kg (0 = Liên hệ), tồn kho kg (0 = hết hàng)].
-    cat = '\n'.join(f"    [{js_str(p['slug'])}, {js_str(p['name'])}, {int(p['price'])}, {stock_kg(p)}]," for p in PRODUCTS)
+    # Danh mục trong cart.js: [slug, tên, giá/kg (0 = Liên hệ), còn hàng (1/0)]. Số kg sống do
+    # cart.js hỏi trang quản trị lúc tải trang.
+    cat = '\n'.join(f"    [{js_str(p['slug'])}, {js_str(p['name'])}, {int(p['price'])}, {1 if in_stock(p) else 0}]," for p in PRODUCTS)
     patch(os.path.join(H, 'assets/js/cart.js'), r'(  const CATALOG = \[\n).*?(\n  \]\.map\()', cat, 'danh mục cart.js')
 
     # Bản sao công khai của dữ liệu sản phẩm (giữ đúng định dạng cũ).

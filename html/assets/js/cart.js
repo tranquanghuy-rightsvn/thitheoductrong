@@ -1,46 +1,53 @@
 // Giỏ hàng và thanh toán. Giỏ lưu trong trình duyệt (localStorage); bấm Đặt hàng thì đơn được gửi
 // về trang quản trị (ORDER_API bên dưới), máy chủ tự tính lại tiền theo bảng giá.
 (() => {
-  // [slug, tên, giá VND/kg (0 = Liên hệ), tồn kho kg (0 = hết hàng)]
+  // [slug, tên, giá VND/kg (0 = Liên hệ), còn hàng (1/0)]. Số kg sống hỏi máy chủ lúc tải trang.
   // Danh sách do scripts/build.py sinh từ data/products.json - KHÔNG sửa tay (build lại sẽ ghi đè).
   const CATALOG = [
-    ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 20],
-    ['ba-chi-rut-suon', 'Ba chỉ rút sườn', 155000, 20],
+    ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 1],
+    ['ba-chi-rut-suon', 'Ba chỉ rút sườn', 155000, 1],
     ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 0],
-    ['nac-vai', 'Nạc vai', 120000, 20],
-    ['thit-dui', 'Thịt đùi', 120000, 20],
-    ['ma-heo', 'Má heo', 140000, 20],
-    ['chan-gio-truoc', 'Chân giò trước', 110000, 20],
-    ['chan-gio-sau', 'Chân giò sau', 110000, 20],
-    ['long-non', 'Lòng non', 60000, 20],
-    ['pheo-ruot-gia', 'Phèo (ruột già)', 60000, 20],
-    ['da-day-bao-tu', 'Dạ dày (bao tử)', 140000, 20],
-    ['tim-heo', 'Tim heo', 140000, 20],
-    ['gan-heo', 'Gan heo', 60000, 20],
-    ['cat-heo', 'Cật heo', 60000, 20],
-    ['xuong-dau-heo', 'xương đầu heo', 60000, 20],
-    ['xuong-lon-xon', 'Xương lộn xộn', 80000, 20],
-    ['tiet-heo', 'Tiết heo', 0, 20],
-    ['mo-phan', 'Mỡ phần', 80000, 20],
-    ['oc-heo', 'Óc heo', 90000, 20],
-    ['tai-heo', 'Tai heo', 140000, 20],
-    ['luoi-heo', 'Lưỡi heo', 150000, 20],
-  ].map(([slug, name, price, stock]) => ({ slug, name, price, stock }));
+    ['nac-vai', 'Nạc vai', 120000, 1],
+    ['thit-dui', 'Thịt đùi', 120000, 1],
+    ['ma-heo', 'Má heo', 140000, 1],
+    ['chan-gio-truoc', 'Chân giò trước', 110000, 1],
+    ['chan-gio-sau', 'Chân giò sau', 110000, 1],
+    ['long-non', 'Lòng non', 60000, 1],
+    ['pheo-ruot-gia', 'Phèo (ruột già)', 60000, 1],
+    ['da-day-bao-tu', 'Dạ dày (bao tử)', 140000, 1],
+    ['tim-heo', 'Tim heo', 140000, 1],
+    ['gan-heo', 'Gan heo', 60000, 1],
+    ['cat-heo', 'Cật heo', 60000, 1],
+    ['xuong-dau-heo', 'xương đầu heo', 60000, 1],
+    ['xuong-lon-xon', 'Xương lộn xộn', 80000, 1],
+    ['tiet-heo', 'Tiết heo', 0, 1],
+    ['mo-phan', 'Mỡ phần', 80000, 1],
+    ['oc-heo', 'Óc heo', 90000, 1],
+    ['tai-heo', 'Tai heo', 140000, 1],
+    ['luoi-heo', 'Lưỡi heo', 150000, 1],
+  ].map(([slug, name, price, available]) => ({ slug, name, price, stock: available ? null : 0 }));
+  // stock: số kg còn lại; null = còn hàng nhưng chưa biết số kg (chưa hỏi xong máy chủ).
 
   // Gốc website tính từ vị trí file này (assets/js/cart.js), đúng ở mọi độ sâu thư mục.
   const ROOT = new URL('../../', document.currentScript.src).href;
+  // Địa chỉ trang quản trị: nhận đơn (POST) + trả tồn kho sống (GET ?action=stock).
+  // Đổi khi triển khai lại trang quản trị ra địa chỉ mới (xem GAS.md).
+  const ORDER_API = 'https://script.google.com/macros/s/AKfycbyxity_xokKxAfFCZYomxDP4fo2UMNOws2sGdrSU2a6aTCg_x9SKj978Ym92D5Q_MG5/exec';
   const KEY = 'ductrong-cart';
   const HOTLINE = '0986 380 170';
   const STEP = 0.5;      // nút +/- mỗi lần 0,5 kg
   const PRECISION = 10;  // nhận số lẻ tới 0,1 kg (vd 2,3 kg)
   const MIN_QTY = 0.1;
+  const UNKNOWN_MAX = 500; // trần tạm khi chưa biết số kg; máy chủ vẫn kiểm tra lúc đặt
 
   const bySlug = (slug) => CATALOG.find((product) => product.slug === slug);
   const round = (value) => Math.round(Number(value) * PRECISION) / PRECISION;
+  const known = (product) => product.stock !== null;
+  const limit = (product) => (known(product) ? product.stock : UNKNOWN_MAX);
   // Làm tròn 0,1 kg, không vượt tồn kho. Trả về 0 nếu không hợp lệ.
   const clamp = (qty, product) => {
     const rounded = round(qty);
-    return Number.isFinite(rounded) && rounded >= MIN_QTY ? Math.min(rounded, product.stock) : 0;
+    return Number.isFinite(rounded) && rounded >= MIN_QTY ? Math.min(rounded, limit(product)) : 0;
   };
 
   let memory = {};
@@ -99,20 +106,22 @@
     document.querySelectorAll('[data-stock]').forEach((node) => {
       const product = bySlug(node.dataset.stock);
       if (!product) return;
-      node.textContent = product.stock > 0 ? `Còn ${kg(product.stock)}` : 'Hết hàng';
-      node.classList.toggle('is-out', !(product.stock > 0));
+      node.textContent = !known(product) ? 'Còn hàng' : product.stock > 0 ? `Còn ${kg(product.stock)}` : 'Hết hàng';
+      node.classList.toggle('is-out', product.stock === 0);
     });
     document.querySelectorAll('[data-add]').forEach((button) => {
       const product = bySlug(button.dataset.add);
       if (!product) return;
-      const out = !(product.stock > 0);
+      const out = product.stock === 0;
       if (out === button.disabled) return;
       button.disabled = out;
       if (out) button.textContent = 'Hết hàng';
       else button.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ';
     });
   };
-  // Nhận số kg mới nhất (từ bản dữ liệu công khai hoặc từ máy chủ khi đặt hàng).
+  // Nhận số kg mới nhất {slug: kg} (từ máy chủ lúc tải trang hoặc khi đặt hàng).
+  const STOCK_KEY = 'ductrong-stock';
+  const STOCK_TTL = 20000; // chuyển trang trong 20 giây dùng lại số vừa hỏi, đỡ chờ
   const updateStock = (map) => {
     if (!map || typeof map !== 'object') return;
     Object.entries(map).forEach(([slug, value]) => {
@@ -120,17 +129,25 @@
       const next = round(value);
       if (product && Number.isFinite(next) && next >= 0) product.stock = next;
     });
+    try { sessionStorage.setItem(STOCK_KEY, JSON.stringify({ at: Date.now(), map })); } catch { /* bỏ qua */ }
     applyStock();
-    refresh();
+    refresh(); // chỉ được gọi sau khi trang đã khởi tạo xong (fetch, gửi đơn)
   };
-  // Trình duyệt có thể giữ cart.js cũ trong bộ nhớ đệm: đọc lại tồn kho từ file dữ liệu công khai.
-  fetch(`${ROOT}assets/data/products.json`, { cache: 'no-store' })
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data || !Array.isArray(data.products)) return;
-      updateStock(Object.fromEntries(data.products.map((p) => [p.slug, p.inStock ? Number(p.stock) || 0 : 0])));
-    })
-    .catch(() => { /* giữ số trong cart.js */ });
+  // Tồn kho SỐNG: hỏi trang quản trị (không chờ build website). Lỗi mạng thì giữ nhãn in sẵn,
+  // máy chủ vẫn chặn đơn vượt tồn kho.
+  const loadStock = () => {
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(STOCK_KEY)); } catch { /* bỏ qua */ }
+    if (cached && cached.map && Date.now() - cached.at < STOCK_TTL) {
+      Object.entries(cached.map).forEach(([slug, value]) => { const p = bySlug(slug); if (p) p.stock = round(value); });
+      return;
+    }
+    fetch(`${ORDER_API}?action=stock`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => { if (data && data.ok) updateStock(data.stock); })
+      .catch(() => { /* giữ nhãn in sẵn */ });
+  };
+  loadStock();
 
   // ---------- Cửa sổ chọn số kg khi bấm "Thêm vào giỏ" ----------
   // Đọc số kg khách gõ: nhận cả dấu phẩy (1,5) lẫn dấu chấm (1.5).
@@ -178,9 +195,9 @@
       const result = parseKg(input.value);
       if (!result.error && result.qty > room) {
         const inCart = load()[product.slug] || 0;
-        result.error = inCart
-          ? `Chỉ còn ${kg(product.stock)} (trong giỏ đã có ${kg(inCart)}), bạn thêm được tối đa ${kg(room)}.`
-          : `Chỉ còn ${kg(product.stock)}.`;
+        result.error = !known(product) ? `Mỗi lần thêm tối đa ${kg(room)}.`
+          : inCart ? `Chỉ còn ${kg(product.stock)} (trong giỏ đã có ${kg(inCart)}), bạn thêm được tối đa ${kg(room)}.`
+            : `Chỉ còn ${kg(product.stock)}.`;
       }
       return result;
     };
@@ -228,11 +245,11 @@
     return {
       open(target) {
         product = target;
-        room = round(product.stock - (load()[product.slug] || 0));
+        room = round(limit(product) - (load()[product.slug] || 0));
         title.textContent = product.name;
         price.textContent = product.price ? `${money(product.price)}/kg` : 'Giá: Liên hệ';
         const inCart = load()[product.slug] || 0;
-        stock.textContent = `Còn ${kg(product.stock)}${inCart ? ` · trong giỏ đã có ${kg(inCart)}` : ''}`;
+        stock.textContent = `${known(product) ? `Còn ${kg(product.stock)}` : 'Còn hàng'}${inCart ? ` · trong giỏ đã có ${kg(inCart)}` : ''}`;
         input.value = String(Math.min(1, room)).replace('.', ',');
         update();
         dialog.showModal();
@@ -248,15 +265,15 @@
     // data-add là slug; trang cũ còn trong bộ nhớ đệm có thể vẫn dùng tên sản phẩm.
     const product = bySlug(button.dataset.add) || CATALOG.find((item) => item.name === button.dataset.add);
     if (!product) return;
-    if (!(product.stock > 0)) { notify(`${product.name} đã hết hàng.`); applyStock(); return; }
+    if (product.stock === 0) { notify(`${product.name} đã hết hàng.`); applyStock(); return; }
     const inCart = load()[product.slug] || 0;
-    if (round(product.stock - inCart) < MIN_QTY) {
+    if (round(limit(product) - inCart) < MIN_QTY) {
       notify(`${product.name}: chỉ còn ${kg(product.stock)}, trong giỏ đã đủ.`);
       return;
     }
     if (typeof HTMLDialogElement !== 'function') {
       // Trình duyệt rất cũ không có <dialog>: thêm 1 kg như trước.
-      setQty(product.slug, inCart + Math.min(1, product.stock - inCart));
+      setQty(product.slug, inCart + Math.min(1, limit(product) - inCart));
       notify(`Đã thêm ${product.name}. Trong giỏ: ${kg(load()[product.slug])}.`);
       return;
     }
@@ -278,11 +295,11 @@
         return button;
       };
       const input = el('input', {
-        type: 'number', min: MIN_QTY, max: item.stock, step: 1 / PRECISION, value: item.qty, inputMode: 'decimal',
+        type: 'number', min: MIN_QTY, max: limit(item), step: 1 / PRECISION, value: item.qty, inputMode: 'decimal',
         // Ô trống hoặc nhập sai thì giữ số cũ; muốn bỏ sản phẩm dùng nút Xóa.
         onchange: (event) => {
           const wanted = round(event.target.value);
-          if (wanted > item.stock) notify(`${item.name}: chỉ còn ${kg(item.stock)}.`);
+          if (known(item) && wanted > item.stock) notify(`${item.name}: chỉ còn ${kg(item.stock)}.`);
           setQty(item.slug, clamp(wanted, item) || item.qty);
         },
       });
@@ -298,7 +315,7 @@
         el('div', { className: 'cart__qty' },
           control('−', `Giảm ${item.name}`, 'minus', () => setQty(item.slug, Math.max(item.qty - STEP, MIN_QTY)), item.qty <= MIN_QTY),
           input,
-          control('+', `Tăng ${item.name}`, 'plus', () => setQty(item.slug, item.qty + STEP), item.qty >= item.stock),
+          control('+', `Tăng ${item.name}`, 'plus', () => setQty(item.slug, item.qty + STEP), item.qty >= limit(item)),
           el('span', { textContent: 'kg' })),
         el('b', { className: 'cart__amount', textContent: item.price ? money(item.amount) : 'Liên hệ' }),
         remove);
@@ -326,8 +343,6 @@
   };
 
   // ---------- Gửi đơn ----------
-  // Địa chỉ nhận đơn của trang quản trị. Đổi khi triển khai lại trang quản trị ra địa chỉ mới (xem GAS.md).
-  const ORDER_API = 'https://script.google.com/macros/s/AKfycbyxity_xokKxAfFCZYomxDP4fo2UMNOws2sGdrSU2a6aTCg_x9SKj978Ym92D5Q_MG5/exec';
   const form = document.querySelector('#checkout-form');
   const done = document.querySelector('#order-done');
 

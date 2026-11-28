@@ -47,12 +47,15 @@ Toàn bộ nằm trong **1 file `data/products.json`** = `{categories, products}
    = kg, `inStock` (= `stock` > 0), `image`, `imageCredit` (tải ảnh mới → `null`, bỏ chữ
    "(ảnh minh họa)"), `updated`. Form gửi kèm `stockOriginal` (số kg lúc mở form): không đổi ô
    Tồn kho thì server GIỮ số hiện tại (có thể vừa bị đơn trừ).
-2b. **Tồn kho theo kg.** Bảng Sản phẩm có cột "Tồn kho (kg)" sửa tại chỗ + nút "Lưu tồn kho"
-   (`saveStock`, chỉ gửi ô đã sửa, 1 commit). Website hiện "Còn X kg" / "Hết hàng" (thẻ sản
-   phẩm, trang chi tiết; `[data-stock]`), nút "Thêm vào giỏ" khoá khi hết. Mọi lần ghi
-   `data/products.json` (lưu/xoá sản phẩm, lưu tồn kho, xác nhận/huỷ đơn) đi qua
-   `withScriptLock_` + `updateProducts_` (PUT kèm sha, xung đột thì đọc lại, tối đa 3 lần;
-   `readProductsFresh_` né bản cũ GitHub trả về ngay sau khi ghi).
+2b. **Tồn kho theo kg - SỐNG, không qua build.** Số kg thật nằm trong sheet `Stock` (`slug, name,
+   stock, updated_at`; trống thì tự gieo từ `products.json`). Website hỏi `GET /exec?action=stock`
+   → `{ok, stock: {slug: kg}}` (CacheService 60 giây, xoá khi ghi; trình duyệt nhớ 20 giây trong
+   sessionStorage). HTML build chỉ in "Còn hàng"/"Hết hàng" (`[data-stock]`), `cart.js` thay bằng
+   "Còn X kg"/"Hết hàng" và khoá nút khi về 0. `CATALOG` trong `cart.js` = `[slug, tên, giá, còn(1/0)]`.
+   `data/products.json` chỉ commit khi 1 sản phẩm ĐỔI còn <-> hết (`syncAvailability_`) để JSON-LD
+   `availability` đúng; số kg chỉ đổi thì không commit. Bảng Sản phẩm có cột "Tồn kho (kg)" sửa tại
+   chỗ + "Lưu tồn kho" (`saveStock`, chỉ gửi ô đã sửa). Ghi `products.json` luôn qua
+   `withScriptLock_` + `updateProducts_` (PUT kèm sha, xung đột thì làm lại, tối đa 3 lần).
 3. Sản phẩm mới chèn ngay sau sản phẩm cuối cùng cùng danh mục (giữ nhóm theo danh mục).
 4. Ảnh: client cắt giữa thành vuông 600x600 JPEG → `html/assets/images/products/<slug>.jpg`
    (riêng 1-1 theo slug). Tải lên ngay lúc chọn, khoá URL.
@@ -89,14 +92,13 @@ Toàn bộ nằm trong **1 file `data/products.json`** = `{categories, products}
 - **Server tự tính tiền** theo `data/products.json` (đọc mới mỗi đơn, trong khoá); không tin
   giá/tên từ trình duyệt; số kg làm tròn 0,1 (tối thiểu 0,1). Vượt tồn kho / hết hàng → TỪ CHỐI
   cả đơn với lỗi "X: chỉ còn N kg." kèm `stock` = {slug: kg} để giỏ tự cập nhật.
-- **Khách đặt KHÔNG trừ kho.** Đơn lưu `stock_items` (JSON số kg) + `stock_done` = "0". Chủ
-  tiệm đổi trạng thái sang `Đã xác nhận` / `Đang giao` / `Hoàn thành` (`STOCK_DEDUCT_STATUSES`)
-  → trừ kho (thiếu hàng thì báo lỗi, không đổi trạng thái), `stock_done` = "1". Đổi về `Mới` /
-  `Đã huỷ` → cộng trả. Đơn cũ có `stock_items` mà `stock_done` trống = đã trừ (bản v5 trừ lúc
-  đặt). Xoá đơn KHÔNG đụng tồn kho.
+- **Khách đặt là TRỪ KHO NGAY** (sheet `Stock`, trong khoá), đơn lưu `stock_items` (JSON số kg) +
+  `stock_done` = "1"; sản phẩm về 0 → email ghi "Vừa HẾT HÀNG". Đổi sang `Đã huỷ` → cộng trả;
+  mở lại đơn đã huỷ → trừ lại (thiếu hàng thì báo lỗi, giữ trạng thái). Đơn v6 có `stock_done` =
+  "0" đổi sang trạng thái khác huỷ thì trừ lúc đó. Xoá đơn KHÔNG đụng tồn kho.
 - Giỏ hàng (`cart.js`): bấm "Thêm vào giỏ" mở popup chọn kg (ô nhập nhận 1,5/1.5, tối đa 1 số
   lẻ; nút ± 0,5 kg; gợi ý 0,5 / 1 / 2 kg; tạm tính; báo lỗi số không hợp lệ / "Chỉ còn X kg").
-  Lúc tải trang đọc `assets/data/products.json` (no-store) để lấy tồn kho mới nhất.
+  Chưa có số kg sống thì hiện "Còn hàng" và tạm cho tối đa 500 kg (máy chủ vẫn chặn lúc đặt).
 - Rate-limit 30 giây/SĐT. Mã đơn `DH<yyMMdd>-<NN>` (đếm trong ngày, có LockService).
 - Lưu sheet `Orders`, KHÔNG bao giờ ghi lên GitHub. Gửi email tới `NOTIFY_EMAIL` (lỗi/thiếu cấu
   hình không làm hỏng đơn đã lưu). Dùng chung quota 100 mail/ngày với OTP.
@@ -122,7 +124,8 @@ Không áp dụng (xem mục 0).
 
 **Google Sheet "Thịt Heo Đức Trọng CMS Data"** (tự tạo, id tự lưu vào `SPREADSHEET_ID`):
 - `Users` — `email`, `role`.
-- `Orders` — `id, created_at, name, phone, ward, address, note, payment, paid, items, total, status, stock_items`
+- `Stock` — `slug, name, stock, updated_at` (số kg sống).
+- `Orders` — `id, created_at, name, phone, ward, address, note, payment, paid, items, total, status, stock_items, stock_done`
   (cột thiếu tự thêm vào cuối).
 
 **GitHub** (repo `tranquanghuy-rightsvn/thitheoductrong`, nhánh `master`):
