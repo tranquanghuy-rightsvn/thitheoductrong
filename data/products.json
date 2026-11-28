@@ -39,9 +39,9 @@
    "desc": "Phần thịt bụng còn kèm xương sườn, có các lớp nạc và mỡ xen kẽ. Thịt béo vừa, thơm, hợp để nướng, kho, rim mặn ngọt hoặc quay.",
    "price": 140000,
    "unit": "kg",
-   "stock": 0,
+   "stock": 20,
    "image": "assets/images/products/ba-chi-co-suon.webp",
-   "inStock": false,
+   "inStock": true,
    "search": "thịt ba chỉ, ba rọi, thịt ba rọi, ba chỉ sườn, thịt ba chỉ có sườn, ba chỉ lợn, thịt heo",
    "imageCredit": {
     "title": "File:Pork spare ribs.jpg",
