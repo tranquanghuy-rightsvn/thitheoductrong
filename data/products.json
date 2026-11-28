@@ -89,9 +89,9 @@
    "desc": "Phần sườn cây có xương to và chắc hơn sườn non, thịt bám quanh xương. Hợp để ninh canh, hầm rau củ, hoặc chặt miếng đem kho, rim.",
    "price": 140000,
    "unit": "kg",
-   "stock": 20,
+   "stock": 0,
    "image": "assets/images/products/suon-gia-suon-cay.webp",
-   "inStock": true,
+   "inStock": false,
    "search": "sườn heo, sườn cây, sườn già, sườn lợn, thịt heo",
    "imageCredit": {
     "title": "Nine Racks of Raw Ribs",
@@ -103,7 +103,7 @@
     "illustrative": false,
     "note": null
    },
-   "updated": "2026-11-27"
+   "updated": "2026-11-28"
   },
   {
    "slug": "nac-vai",
