@@ -64,8 +64,9 @@
 .item h3 { font-size: 16px; line-height: 22px; min-height: 44px; }
 .item h3 a:hover { color: var(--c-heading); }
 .item__code { margin-top: 4px; color: #666; font-size: 12px; }
-.item__price { flex: 1; margin-top: 6px; color: var(--c-price); font-size: 16px; font-weight: 700; }
-.item .btn-outline { width: 100%; margin-top: 12px; }
+.item__stock { margin: 2px 0 12px; }
+.item__price { margin-top: 6px; color: var(--c-price); font-size: 16px; font-weight: 700; }
+.item .btn-outline { width: 100%; margin-top: auto; }
 
 /* ---------- Tin tức ---------- */
 .news-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin: 0; padding: 0; list-style: none; }
@@ -151,7 +152,7 @@
 .qr__ready { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .qr__demo { flex: 1 1 100%; margin: 0; color: var(--c-price); }
 .qr__demo[hidden] { display: none; }
-.qr__img { width: 220px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 7px; }
+.qr__img { width: 280px; max-width: 100%; height: auto; background: #fff; border-radius: 7px; }
 .qr__info { flex: 1 1 200px; margin: 0; }
 .qr__info dt { color: #555; font-size: 13px; }
 .qr__info dd { margin: 0 0 8px; font-weight: 700; overflow-wrap: anywhere; }
@@ -282,3 +283,4 @@
 
 .qr__paid { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; margin-top: 0; padding: 12px 14px; border: 1px solid var(--c-border); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
 .qr__paid input { width: 20px; height: 20px; accent-color: var(--c-green); flex: none; }
+.pdp__meta .stock { font-size: inherit; line-height: inherit; }

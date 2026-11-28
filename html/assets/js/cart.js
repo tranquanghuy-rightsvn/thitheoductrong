@@ -31,13 +31,16 @@
   const ROOT = new URL('../../', document.currentScript.src).href;
   const KEY = 'ductrong-cart';
   const HOTLINE = '0986 380 170';
-  const STEP = 0.5;
+  const STEP = 0.5;      // nút +/- mỗi lần 0,5 kg
+  const PRECISION = 10;  // nhận số lẻ tới 0,1 kg (vd 2,3 kg)
+  const MIN_QTY = 0.1;
 
   const bySlug = (slug) => CATALOG.find((product) => product.slug === slug);
-  // Làm tròn theo bước 0,5 kg, không vượt tồn kho. Trả về 0 nếu không hợp lệ.
+  const round = (value) => Math.round(Number(value) * PRECISION) / PRECISION;
+  // Làm tròn 0,1 kg, không vượt tồn kho. Trả về 0 nếu không hợp lệ.
   const clamp = (qty, product) => {
-    const rounded = Math.round(Number(qty) / STEP) * STEP;
-    return Number.isFinite(rounded) && rounded > 0 ? Math.min(rounded, product.stock) : 0;
+    const rounded = round(qty);
+    return Number.isFinite(rounded) && rounded >= MIN_QTY ? Math.min(rounded, product.stock) : 0;
   };
 
   let memory = {};
@@ -54,11 +57,11 @@
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* chỉ giữ trong trang này */ }
   };
 
-  const money = (value) => `${value.toLocaleString('vi-VN')} đ`;
-  const kg = (value) => `${value.toLocaleString('vi-VN')} kg`;
+  const money = (value) => `${Math.round(value).toLocaleString('vi-VN')} đ`;
+  const kg = (value) => `${round(value).toLocaleString('vi-VN')} kg`;
   const lines = () => Object.entries(load()).map(([slug, qty]) => {
     const product = bySlug(slug);
-    return { ...product, qty, amount: product.price * qty };
+    return { ...product, qty, amount: Math.round(product.price * qty) };
   });
   const subtotal = (items) => items.reduce((sum, item) => sum + item.amount, 0);
   const totalText = (items) => {
@@ -91,18 +94,174 @@
     refresh();
   };
 
-  document.querySelectorAll('[data-add]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const product = CATALOG.find((item) => item.name === button.dataset.add);
-      if (!product || !product.stock) return;
-      const current = load()[product.slug] || 0;
-      if (current >= product.stock) {
-        notify(`${product.name}: giỏ đã đủ số lượng đang còn (${kg(product.stock)}).`);
+  // ---------- Tồn kho: nhãn "Còn X kg" / "Hết hàng" và nút "Thêm vào giỏ" ----------
+  const applyStock = () => {
+    document.querySelectorAll('[data-stock]').forEach((node) => {
+      const product = bySlug(node.dataset.stock);
+      if (!product) return;
+      node.textContent = product.stock > 0 ? `Còn ${kg(product.stock)}` : 'Hết hàng';
+      node.classList.toggle('is-out', !(product.stock > 0));
+    });
+    document.querySelectorAll('[data-add]').forEach((button) => {
+      const product = bySlug(button.dataset.add);
+      if (!product) return;
+      const out = !(product.stock > 0);
+      if (out === button.disabled) return;
+      button.disabled = out;
+      if (out) button.textContent = 'Hết hàng';
+      else button.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-cart"></use></svg>Thêm vào giỏ';
+    });
+  };
+  // Nhận số kg mới nhất (từ bản dữ liệu công khai hoặc từ máy chủ khi đặt hàng).
+  const updateStock = (map) => {
+    if (!map || typeof map !== 'object') return;
+    Object.entries(map).forEach(([slug, value]) => {
+      const product = bySlug(slug);
+      const next = round(value);
+      if (product && Number.isFinite(next) && next >= 0) product.stock = next;
+    });
+    applyStock();
+    refresh();
+  };
+  // Trình duyệt có thể giữ cart.js cũ trong bộ nhớ đệm: đọc lại tồn kho từ file dữ liệu công khai.
+  fetch(`${ROOT}assets/data/products.json`, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.products)) return;
+      updateStock(Object.fromEntries(data.products.map((p) => [p.slug, p.inStock ? Number(p.stock) || 0 : 0])));
+    })
+    .catch(() => { /* giữ số trong cart.js */ });
+
+  // ---------- Cửa sổ chọn số kg khi bấm "Thêm vào giỏ" ----------
+  // Đọc số kg khách gõ: nhận cả dấu phẩy (1,5) lẫn dấu chấm (1.5).
+  const parseKg = (text) => {
+    const value = String(text).trim().replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(value)) return { error: 'Vui lòng nhập số kg hợp lệ, ví dụ 0,5 hoặc 1,5.' };
+    if (!/^\d+(\.\d)?$/.test(value)) return { error: 'Chỉ nhập tối đa 1 chữ số sau dấu phẩy, ví dụ 2,3 kg.' };
+    const qty = Number(value);
+    if (!(qty > 0)) return { error: 'Số kg phải lớn hơn 0.' };
+    return { qty };
+  };
+
+  let picker;
+  const buildPicker = () => {
+    const title = el('h2', { className: 'qty-dialog__title', id: 'qty-dialog-title' });
+    const price = el('p', { className: 'qty-dialog__price' });
+    const stock = el('p', { className: 'qty-dialog__stock' });
+    const input = el('input', { type: 'text', inputMode: 'decimal', id: 'qty-dialog-input', autocomplete: 'off' });
+    input.setAttribute('aria-describedby', 'qty-dialog-error');
+    const minus = el('button', { type: 'button', className: 'qty-dialog__step', textContent: '−' });
+    minus.setAttribute('aria-label', 'Bớt 0,5 kg');
+    const plus = el('button', { type: 'button', className: 'qty-dialog__step', textContent: '+' });
+    plus.setAttribute('aria-label', 'Thêm 0,5 kg');
+    const presets = [0.5, 1, 2].map((value) => el('button', {
+      type: 'button', className: 'qty-dialog__preset', textContent: kg(value), onclick: () => { input.value = String(value).replace('.', ','); update(); },
+    }));
+    const total = el('p', { className: 'qty-dialog__total' });
+    const error = el('p', { className: 'qty-dialog__error', id: 'qty-dialog-error', role: 'alert' });
+    const cancel = el('button', { type: 'button', className: 'qty-dialog__cancel', textContent: 'Hủy' });
+    const confirm = el('button', { type: 'submit', className: 'qty-dialog__ok', textContent: 'Xác nhận thêm vào giỏ' });
+    const form = el('form', { method: 'dialog', noValidate: true },
+      title, price, stock,
+      el('label', { className: 'qty-dialog__label', htmlFor: 'qty-dialog-input', textContent: 'Số lượng (kg)' }),
+      el('div', { className: 'qty-dialog__row' }, minus, input, plus, el('span', { textContent: 'kg' })),
+      el('div', { className: 'qty-dialog__presets' }, ...presets),
+      total, error,
+      el('div', { className: 'qty-dialog__actions' }, cancel, confirm));
+    const dialog = el('dialog', { className: 'qty-dialog' }, form);
+    dialog.setAttribute('aria-labelledby', 'qty-dialog-title');
+    document.body.append(dialog);
+
+    let product = null;
+    let room = 0; // số kg còn được thêm = tồn kho - số đã có trong giỏ
+    const check = () => {
+      const result = parseKg(input.value);
+      if (!result.error && result.qty > room) {
+        const inCart = load()[product.slug] || 0;
+        result.error = inCart
+          ? `Chỉ còn ${kg(product.stock)} (trong giỏ đã có ${kg(inCart)}), bạn thêm được tối đa ${kg(room)}.`
+          : `Chỉ còn ${kg(product.stock)}.`;
+      }
+      return result;
+    };
+    const update = () => {
+      const result = check();
+      const empty = !input.value.trim();
+      error.textContent = empty ? '' : (result.error || '');
+      input.setAttribute('aria-invalid', String(Boolean(result.error) && !empty));
+      confirm.disabled = Boolean(result.error);
+      const qty = result.error ? 0 : result.qty;
+      total.textContent = !qty ? 'Tạm tính: —'
+        : product.price ? `Tạm tính: ${kg(qty)} × ${money(product.price)} = ${money(product.price * qty)}`
+          : `Tạm tính: ${kg(qty)} × giá liên hệ`;
+      const current = parseKg(input.value).qty || 0;
+      minus.disabled = current - STEP < MIN_QTY;
+      plus.disabled = current + STEP > room;
+      presets.forEach((button, i) => { button.disabled = [0.5, 1, 2][i] > room; });
+    };
+    const stepBy = (delta) => {
+      const current = parseKg(input.value).qty || 0;
+      const next = Math.min(Math.max(round(current + delta), STEP), room);
+      input.value = String(round(next)).replace('.', ',');
+      update();
+    };
+    minus.addEventListener('click', () => stepBy(-STEP));
+    plus.addEventListener('click', () => stepBy(STEP));
+    input.addEventListener('input', update);
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); }); // bấm nền tối
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const result = check();
+      if (result.error) {
+        error.textContent = result.error;
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
         return;
       }
-      setQty(product.slug, current + 1);
-      notify(`Đã thêm ${product.name}. Trong giỏ: ${kg(load()[product.slug])}.`);
+      const next = round((load()[product.slug] || 0) + result.qty);
+      setQty(product.slug, next);
+      dialog.close();
+      notify(`Đã thêm ${kg(result.qty)} ${product.name}. Trong giỏ: ${kg(load()[product.slug] || next)}.`);
     });
+
+    return {
+      open(target) {
+        product = target;
+        room = round(product.stock - (load()[product.slug] || 0));
+        title.textContent = product.name;
+        price.textContent = product.price ? `${money(product.price)}/kg` : 'Giá: Liên hệ';
+        const inCart = load()[product.slug] || 0;
+        stock.textContent = `Còn ${kg(product.stock)}${inCart ? ` · trong giỏ đã có ${kg(inCart)}` : ''}`;
+        input.value = String(Math.min(1, room)).replace('.', ',');
+        update();
+        dialog.showModal();
+        input.focus();
+        input.select();
+      },
+    };
+  };
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-add]');
+    if (!button || button.disabled) return;
+    // data-add là slug; trang cũ còn trong bộ nhớ đệm có thể vẫn dùng tên sản phẩm.
+    const product = bySlug(button.dataset.add) || CATALOG.find((item) => item.name === button.dataset.add);
+    if (!product) return;
+    if (!(product.stock > 0)) { notify(`${product.name} đã hết hàng.`); applyStock(); return; }
+    const inCart = load()[product.slug] || 0;
+    if (round(product.stock - inCart) < MIN_QTY) {
+      notify(`${product.name}: chỉ còn ${kg(product.stock)}, trong giỏ đã đủ.`);
+      return;
+    }
+    if (typeof HTMLDialogElement !== 'function') {
+      // Trình duyệt rất cũ không có <dialog>: thêm 1 kg như trước.
+      setQty(product.slug, inCart + Math.min(1, product.stock - inCart));
+      notify(`Đã thêm ${product.name}. Trong giỏ: ${kg(load()[product.slug])}.`);
+      return;
+    }
+    picker = picker || buildPicker();
+    picker.open(product);
   });
 
   // ---------- Trang giỏ hàng ----------
@@ -119,9 +278,13 @@
         return button;
       };
       const input = el('input', {
-        type: 'number', min: STEP, max: item.stock, step: STEP, value: item.qty, inputMode: 'decimal',
+        type: 'number', min: MIN_QTY, max: item.stock, step: 1 / PRECISION, value: item.qty, inputMode: 'decimal',
         // Ô trống hoặc nhập sai thì giữ số cũ; muốn bỏ sản phẩm dùng nút Xóa.
-        onchange: (event) => setQty(item.slug, clamp(event.target.value, item) || item.qty),
+        onchange: (event) => {
+          const wanted = round(event.target.value);
+          if (wanted > item.stock) notify(`${item.name}: chỉ còn ${kg(item.stock)}.`);
+          setQty(item.slug, clamp(wanted, item) || item.qty);
+        },
       });
       input.setAttribute('aria-label', `Số kg ${item.name}`);
       input.dataset.key = `input:${item.slug}`;
@@ -133,7 +296,7 @@
           el('a', { href: `${ROOT}products/${item.slug}/`, textContent: item.name }),
           el('span', { textContent: item.price ? `${money(item.price)}/kg` : 'Giá: Liên hệ' })),
         el('div', { className: 'cart__qty' },
-          control('−', `Giảm ${item.name}`, 'minus', () => setQty(item.slug, item.qty - STEP), item.qty <= STEP),
+          control('−', `Giảm ${item.name}`, 'minus', () => setQty(item.slug, Math.max(item.qty - STEP, MIN_QTY)), item.qty <= MIN_QTY),
           input,
           control('+', `Tăng ${item.name}`, 'plus', () => setQty(item.slug, item.qty + STEP), item.qty >= item.stock),
           el('span', { textContent: 'kg' })),
@@ -169,15 +332,14 @@
   const done = document.querySelector('#order-done');
 
   // ---------- Thanh toán bằng QR ----------
-  // Chỉ điền tài khoản THẬT của chủ cửa hàng. Thiếu một mục thì trang hiện "đang được cập nhật".
-  // image: đường dẫn ảnh mã QR tải từ app ngân hàng, ví dụ 'assets/images/qr-chuyen-khoan.png'.
-  // ĐANG DÙNG DỮ LIỆU DEMO. Khi có tài khoản thật: thay 4 giá trị và đổi demo thành false.
+  // Tài khoản THẬT của chủ cửa hàng (ảnh VietQR xuất từ app VietinBank). Thiếu một mục thì trang
+  // hiện "đang được cập nhật". Đổi tài khoản: thay ảnh + 3 dòng chữ bên dưới.
   const QR = {
-    demo: true,
-    image: 'assets/images/qr-demo.svg',
-    bank: 'Ngân hàng Demo',
-    account: '0000 0000 0000',
-    owner: 'TAI KHOAN DEMO',
+    demo: false,
+    image: 'assets/images/qr-vietinbank.webp',
+    bank: 'VietinBank – CN Lâm Đồng – PGD Đức Trọng',
+    account: '102874031778',
+    owner: 'DOAN VAN LAM',
   };
 
   const qrBox = document.querySelector('#qr-box');
@@ -253,6 +415,8 @@
         body: JSON.stringify(payload),
       });
       const reply = await res.json();
+      // Máy chủ trả số kg còn lại mới nhất: cập nhật nhãn và giới hạn giỏ (kể cả khi bị từ chối vì vượt tồn kho).
+      if (reply.stock) updateStock(reply.stock);
       if (!reply.ok) throw new Error(reply.error || 'Gửi đơn không thành công');
       save({});
       render();
@@ -282,6 +446,7 @@
   document.querySelector('#cart-clear')?.addEventListener('click', () => { save({}); refresh(); });
 
   render();
+  applyStock();
   window.addEventListener('storage', (event) => { if (event.key === KEY) refresh(); });
   window.addEventListener('pageshow', (event) => { if (event.persisted) refresh(); });
 })();

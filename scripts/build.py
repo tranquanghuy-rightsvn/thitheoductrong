@@ -96,8 +96,23 @@ POSTS = json.load(open(os.path.join(ROOT, 'data/posts.json'), encoding='utf-8'))
 POSTS.sort(key=lambda q: q['date'], reverse=True)
 
 
+def stock_kg(p):
+    """Số kg còn lại (làm tròn 0,1 kg); 0 = hết hàng. Trả int khi tròn số để in gọn (20 thay vì 20.0)."""
+    if not p.get('inStock'):
+        return 0
+    try:
+        n = round(max(float(p.get('stock') or 0), 0), 1)
+    except (TypeError, ValueError):
+        return 0
+    return int(n) if n == int(n) else n
+
+
 def in_stock(p):
-    return bool(p.get('inStock')) and int(p.get('stock') or 0) > 0
+    return stock_kg(p) > 0
+
+
+def kg_text(n):
+    return f'{n:,}'.replace(',', ' ').replace('.', ',').replace(' ', '.') + ' kg'
 
 
 def load_post(slug):
@@ -111,10 +126,17 @@ ICON_CHEVRON = '<svg class="ic" aria-hidden="true"><use href="#i-chevron"></use>
 ICON_CHECK = '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>'
 
 
+def stock_label(p, cls):
+    """Nhãn tồn kho: "Còn 25 kg" hoặc "Hết hàng". cart.js cập nhật lại theo data-stock."""
+    if not in_stock(p):
+        return f'<p class="{cls} stock is-out" data-stock="{esc(p["slug"])}">Hết hàng</p>'
+    return f'<p class="{cls} stock" data-stock="{esc(p["slug"])}">Còn {kg_text(stock_kg(p))}</p>'
+
+
 def add_button(p, indent):
     if not in_stock(p):
-        return f'{indent}<button type="button" class="btn-outline" disabled>Tạm hết hàng</button>'
-    return f'{indent}<button type="button" class="btn-outline" data-add="{esc(p["name"])}">{ICON_CART}Thêm vào giỏ</button>'
+        return f'{indent}<button type="button" class="btn-outline" data-add="{esc(p["slug"])}" disabled>Hết hàng</button>'
+    return f'{indent}<button type="button" class="btn-outline" data-add="{esc(p["slug"])}">{ICON_CART}Thêm vào giỏ</button>'
 
 
 def prod_home_li(p):
@@ -123,6 +145,7 @@ def prod_home_li(p):
             f'          <a class="prod__img" href="products/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="600" height="600" src="{esc(p["image"])}" alt=""></a>\n'
             f'          <h3><a href="products/{p["slug"]}/">{esc(p["name"])}</a></h3>\n'
             f'          <p class="prod__price">{price_text(p)}</p>\n'
+            f'          {stock_label(p, "prod__stock")}\n'
             f'{add_button(p, "          ")}\n'
             f'        </li>')
 
@@ -135,6 +158,7 @@ def prod_item_li(p, pre, href):
             f'    <h3><a href="{href}">{esc(p["name"])}</a></h3>\n'
             f'    <p class="item__code">Mã sản phẩm: {esc(p["code"])}</p>\n'
             f'    <p class="item__price">{price_text(p)}</p>\n'
+            f'    {stock_label(p, "item__stock")}\n'
             f'{add_button(p, "    ")}\n'
             f'  </div>\n'
             f'</li>')
@@ -208,7 +232,8 @@ def product_main(p):
     img = f'{pre}{esc(p["image"])}'
     alt = esc(p['name']) + (' (ảnh minh họa)' if (p.get('imageCredit') or {}).get('illustrative') else '')
     slides = ''.join(f'<div class="carousel__slide"><ul>{prod_item_li(q, pre, "../" + q["slug"] + "/")}</ul></div>' for q in related_products(p))
-    stock = 'Còn hàng' if in_stock(p) else 'Tạm hết hàng'
+    stock = f'<span class="stock" data-stock="{esc(p["slug"])}">Còn {kg_text(stock_kg(p))}</span>' if in_stock(p) \
+        else f'<span class="stock is-out" data-stock="{esc(p["slug"])}">Hết hàng</span>'
     return (f'<nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="{pre}">Trang chủ</a></li><li><a href="{pre}san-pham/">Sản phẩm</a></li><li aria-current="page">{esc(p["name"])}</li></ol></nav>\n'
             f'<div class="wrap page">\n'
             f'  <div class="pdp">\n'
@@ -326,7 +351,7 @@ def build_lists():
         patch(f, r'(<div class="search-autocomplete">\n).*?(\n        </div>)', search_links('../' * depth), 'ô tìm kiếm')
 
     # Danh mục trong cart.js: [slug, tên, giá/kg (0 = Liên hệ), tồn kho kg (0 = hết hàng)].
-    cat = '\n'.join(f"    [{js_str(p['slug'])}, {js_str(p['name'])}, {int(p['price'])}, {int(p['stock']) if in_stock(p) else 0}]," for p in PRODUCTS)
+    cat = '\n'.join(f"    [{js_str(p['slug'])}, {js_str(p['name'])}, {int(p['price'])}, {stock_kg(p)}]," for p in PRODUCTS)
     patch(os.path.join(H, 'assets/js/cart.js'), r'(  const CATALOG = \[\n).*?(\n  \]\.map\()', cat, 'danh mục cart.js')
 
     # Bản sao công khai của dữ liệu sản phẩm (giữ đúng định dạng cũ).
@@ -337,7 +362,7 @@ def build_lists():
     for p in PRODUCTS:
         q = {'id': p['slug'], 'code': p['code'], 'name': p['name'], 'slug': p['slug'], 'category': p['category'],
              'categorySlug': p['categorySlug'], 'desc': p['desc'], 'price': p['price'], 'priceText': price_text(p),
-             'unit': p.get('unit', 'kg'), 'stock': int(p['stock']) if in_stock(p) else 0, 'inStock': in_stock(p),
+             'unit': p.get('unit', 'kg'), 'stock': stock_kg(p), 'inStock': in_stock(p),
              'image': p['image'], 'url': None}
         if p.get('imageCredit'):
             q['imageCredit'] = p['imageCredit']
@@ -446,7 +471,7 @@ def build_seo():
                                   'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': prod['price'], 'priceCurrency': 'VND',
                                                          'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'KGM'}}}
             graph.append(node)
-            llm.setdefault('Sản phẩm', []).append((prod['name'], url, f"{price_text(prod)}{'' if in_stock(prod) else ', tạm hết hàng'}. {prod['desc']}"))
+            llm.setdefault('Sản phẩm', []).append((prod['name'], url, f"{price_text(prod)}{'' if in_stock(prod) else ', hết hàng'}. {prod['desc']}"))
 
         faqs = re.findall(r'<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>', s, re.S)
         if faqs and slug not in NOINDEX:

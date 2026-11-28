@@ -142,7 +142,7 @@ body > header { position: sticky; top: 0; z-index: 45; background: var(--c-bg); 
 .prod-search .ic { width: 20px; height: 20px; margin-right: 12px; color: #777; flex: none; }
 .prod-empty { margin: 16px 0 0; padding: 18px; border: 1px dashed var(--c-border); border-radius: 8px; text-align: center; }
 .prod-empty a { color: var(--c-price); font-weight: 700; }
-.prod { height: 252px; background: var(--c-bg-card); border: 1px solid #efedeb; border-radius: 8px; overflow: hidden; }
+.prod { height: 272px; background: var(--c-bg-card); border: 1px solid #efedeb; border-radius: 8px; overflow: hidden; }
 .prod:hover { border-color: #ddc3c5; }
 .prod__img { display: block; height: 134px; background: var(--c-bg-image); }
 .prod__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -152,6 +152,40 @@ body > header { position: sticky; top: 0; z-index: 45; background: var(--c-bg); 
 .btn-outline .ic { font-size: 18px; }
 .btn-outline:hover { background: var(--c-price); color: #fff; }
 .btn-outline:disabled { border-color: #bbb; background: #fff; color: #666; cursor: not-allowed; }
+
+/* ---------- Tồn kho theo kg ---------- */
+.stock { color: var(--c-green); font-size: 13px; line-height: 18px; font-weight: 500; }
+.stock.is-out { color: var(--c-badge); font-weight: 700; }
+.prod__stock { margin: 2px 14px 0; }
+
+/* ---------- Cửa sổ chọn số kg (cart.js) ---------- */
+.qty-dialog { width: min(400px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--c-text); box-shadow: 0 18px 48px rgba(0, 0, 0, .25); }
+.qty-dialog::backdrop { background: rgba(30, 6, 8, .5); }
+.qty-dialog form { display: grid; gap: 10px; padding: 22px 20px 20px; }
+.qty-dialog__title { margin: 0; padding-right: 8px; color: var(--c-heading); font-size: 20px; line-height: 26px; }
+.qty-dialog__price { margin: 0; color: var(--c-price); font-size: 18px; font-weight: 700; }
+.qty-dialog__stock { margin: -4px 0 4px; color: var(--c-green); font-size: 14px; }
+.qty-dialog__label { font-size: 14px; font-weight: 700; }
+.qty-dialog__row { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.qty-dialog__row input { width: 96px; height: 42px; padding: 0 8px; border: 1px solid #cfcfcf; border-radius: 8px; font: 700 18px 'Roboto', Arial, sans-serif; text-align: center; }
+.qty-dialog__row input[aria-invalid="true"] { border-color: var(--c-badge); outline-color: var(--c-badge); }
+.qty-dialog__step { width: 42px; height: 42px; flex: none; border: 1px solid var(--c-price); border-radius: 50%; background: #fff; color: var(--c-price); font-size: 22px; line-height: 1; }
+.qty-dialog__presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.qty-dialog__preset { min-width: 64px; height: 34px; padding: 0 12px; border: 1px solid var(--c-border); border-radius: 999px; background: var(--c-bg-pink); color: var(--c-heading); font-size: 14px; font-weight: 500; }
+.qty-dialog__preset:hover:not(:disabled), .qty-dialog__step:hover:not(:disabled) { border-color: var(--c-price); background: var(--c-price); color: #fff; }
+.qty-dialog__step:disabled, .qty-dialog__preset:disabled { border-color: #ddd; background: #f4f4f4; color: #aaa; cursor: not-allowed; }
+.qty-dialog__total { margin: 4px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--c-bg-soft); font-weight: 700; }
+.qty-dialog__error { min-height: 20px; margin: 0; color: var(--c-badge); font-size: 14px; line-height: 20px; }
+.qty-dialog__error:empty { min-height: 0; }
+.qty-dialog__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.qty-dialog__actions button { height: 42px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 700; }
+.qty-dialog__cancel { border: 1px solid #cfcfcf; background: #fff; color: #444; }
+.qty-dialog__ok { border: 1px solid var(--c-price); background: var(--c-price); color: #fff; }
+.qty-dialog__ok:disabled { border-color: #ccc; background: #ccc; cursor: not-allowed; }
+@media (max-width: 420px) {
+  .qty-dialog__actions { flex-direction: column-reverse; }
+  .qty-dialog__actions button { width: 100%; }
+}
 
 /* ---------- Tin tức, Đánh giá ---------- */
 .block { padding: 34px 0 38px; }
@@ -288,6 +322,7 @@ body > header { position: sticky; top: 0; z-index: 45; background: var(--c-bg); 
   .prod__img { height: auto; aspect-ratio: 217 / 131; }
   .prod h3 { margin-inline: 10px; white-space: normal; min-height: 44px; font-size: 15px; }
   .prod__price { margin-inline: 10px; font-size: 16px; }
+  .prod__stock { margin-inline: 10px; }
   .btn-outline { width: calc(100% - 16px); height: 36px; gap: 5px; font-size: 13px; }
   .local { height: auto; display: block; padding: 20px 0 0; background: #fbfaf8; }
   .local::before { display: none; }
