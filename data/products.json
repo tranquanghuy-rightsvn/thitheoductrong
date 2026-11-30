@@ -483,16 +483,16 @@
   {
    "slug": "luoi-heo",
    "code": "SP30",
-   "name": "Lưỡi heo",
-   "category": "Khác",
-   "categorySlug": "khac",
-   "desc": "Lưỡi heo nạc, thớ mịn và chắc. Sau khi chần và cạo sạch lớp màng ngoài, có thể luộc, khìa, nướng hoặc xào.",
+   "name": "Thịt thăn chuột",
+   "category": "Thịt nạc",
+   "categorySlug": "thit-nac",
+   "desc": "thịt nạc mền",
    "price": 150000,
    "unit": "kg",
-   "stock": 20,
+   "stock": 1,
    "image": "assets/images/products/luoi-heo.webp",
    "inStock": true,
-   "search": "lưỡi lợn, lưỡi",
+   "search": "",
    "imageCredit": {
     "title": "File:Pig tongue (20241105).jpg",
     "author": "Fumikas Sagisavas",
@@ -503,7 +503,7 @@
     "illustrative": false,
     "note": null
    },
-   "updated": "2026-11-27"
+   "updated": "2026-11-30"
   }
  ]
 }
