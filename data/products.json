@@ -215,21 +215,12 @@
    "desc": "Gan heo mềm, vị bùi đặc trưng. Thường dùng để xào hành, nấu cháo, làm pa-tê hoặc chiên. Nên sơ chế sạch và nấu chín kỹ.",
    "price": 60000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/gan-heo.webp",
+   "stock": 1.4,
+   "image": "assets/images/products/gan-heo.jpg",
    "inStock": true,
    "search": "gan lợn, gan, nội tạng",
-   "imageCredit": {
-    "title": "File:Pork liver.jpg",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_liver.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "cat-heo",
