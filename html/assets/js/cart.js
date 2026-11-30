@@ -19,7 +19,6 @@
     ['cat-heo', 'Cật heo', 60000, 1],
     ['xuong-dau-heo', 'xương đầu heo', 60000, 1],
     ['xuong-lon-xon', 'Xương lộn xộn', 80000, 1],
-    ['tiet-heo', 'Tiết heo', 0, 1],
     ['mo-phan', 'Mỡ phần', 80000, 1],
     ['oc-heo', 'Óc heo', 90000, 1],
     ['tai-heo', 'Tai heo', 140000, 1],

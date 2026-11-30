@@ -423,32 +423,6 @@
       }
     },
     {
-      "id": "tiet-heo",
-      "code": "SP39",
-      "name": "Tiết heo",
-      "slug": "tiet-heo",
-      "category": "Khác",
-      "categorySlug": "khac",
-      "desc": "Tiết heo đông thành miếng, mềm, thường dùng trong bún, cháo lòng, canh hoặc lẩu. Nên bảo quản lạnh và nấu chín kỹ trước khi ăn.",
-      "price": 0,
-      "priceText": "Liên hệ",
-      "unit": "kg",
-      "stock": 20,
-      "inStock": true,
-      "image": "assets/images/products/tiet-heo.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Pig blood bricks on the market.jpg",
-        "author": "Franklin Rainier",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_blood_bricks_on_the_market.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": false,
-        "note": null
-      }
-    },
-    {
       "id": "mo-phan",
       "code": "SP37",
       "name": "Mỡ phần",
