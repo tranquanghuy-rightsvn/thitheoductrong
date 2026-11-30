@@ -87,21 +87,12 @@
    "desc": "Phần thịt ở đùi heo, nhiều nạc, ít mỡ, thớ thịt chắc. Thường dùng để luộc, kho, xào, làm ruốc (chà bông) hoặc xay.",
    "price": 120000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/thit-dui.webp",
+   "stock": 10,
+   "image": "assets/images/products/thit-dui.jpg",
    "inStock": true,
    "search": "thịt đùi heo, nạc đùi, thịt nạc, nạc mông, thịt mông, thịt đùi lợn, thịt heo",
-   "imageCredit": {
-    "title": "Pork Neck and Fatty Pork",
-    "author": "avlxyz",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://www.flickr.com/photos/10559879@N00/3649639169",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Ảnh gốc ghi \"thịt cổ và thịt mỡ\", không phải thịt đùi."
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "ma-heo",
