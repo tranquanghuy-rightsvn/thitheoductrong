@@ -187,20 +187,10 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 1,
       "inStock": true,
-      "image": "assets/images/products/da-day-bao-tu.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Chilled Hog Maw.jpg",
-        "author": "François Nguyen",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chilled_Hog_Maw.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": false,
-        "note": null
-      }
+      "image": "assets/images/products/da-day-bao-tu.jpg",
+      "url": null
     },
     {
       "id": "tim-heo",
