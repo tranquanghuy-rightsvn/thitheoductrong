@@ -59,32 +59,6 @@
       }
     },
     {
-      "id": "ba-chi-rut-suon",
-      "code": "SP02",
-      "name": "Ba chỉ rút sườn",
-      "slug": "ba-chi-rut-suon",
-      "category": "Ba chỉ",
-      "categorySlug": "ba-chi",
-      "desc": "Thịt bụng đã rút bỏ xương sườn, các lớp nạc và mỡ xen kẽ, dễ thái lát. Thường dùng để luộc, kho tàu, nướng, quay hoặc cuốn rau.",
-      "price": 155000,
-      "priceText": "155.000 đ/kg",
-      "unit": "kg",
-      "stock": 20,
-      "inStock": true,
-      "image": "assets/images/products/ba-chi-rut-suon.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "A black circular plate holds four thick pieces of raw pork belly. The pork belly",
-        "author": "Yam B Chhetri",
-        "license": "CC0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourceUrl": "https://wordpress.org/photos/photo/5306a119c9/",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": false,
-        "note": null
-      }
-    },
-    {
       "id": "suon-gia-suon-cay",
       "code": "SP03",
       "name": "Sườn già (sườn cây)",
