@@ -72,19 +72,10 @@
    "price": 120000,
    "unit": "kg",
    "stock": 20,
-   "image": "assets/images/products/nac-vai.webp",
+   "image": "assets/images/products/nac-vai.jpg",
    "inStock": true,
    "search": "thịt nạc vai, thịt vai, thịt nạc, nạc heo, thịt heo nạc, nạc vai lợn, thịt heo",
-   "imageCredit": {
-    "title": "Pork Shoulders",
-    "author": "OctopusHat",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://www.flickr.com/photos/67485853@N00/2210295826",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Ảnh thịt vai đang nằm trong nồi, không phải ảnh bày bán."
-   },
+   "imageCredit": null,
    "updated": "2026-11-30"
   },
   {
