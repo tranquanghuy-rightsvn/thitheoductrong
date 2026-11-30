@@ -20,7 +20,7 @@
     ['xuong-dau-heo', 'Đầu heo', 60000, 1],
     ['xuong-lon-xon', 'Xương ống', 80000, 1],
     ['mo-phan', 'Mỡ phần', 80000, 1],
-    ['oc-heo', 'Xương Lưng', 90000, 1],
+    ['oc-heo', 'Xương Lưng', 100000, 1],
     ['tai-heo', 'Xương đuôi', 100000, 1],
     ['luoi-heo', 'Thịt thăn chuột', 140000, 1],
     ['nac-dam', 'Nạc dăm', 130000, 1],
