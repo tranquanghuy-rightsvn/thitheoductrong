@@ -328,19 +328,10 @@
    "price": 150000,
    "unit": "kg",
    "stock": 1,
-   "image": "assets/images/products/luoi-heo.webp",
+   "image": "assets/images/products/luoi-heo.jpg",
    "inStock": true,
    "search": "",
-   "imageCredit": {
-    "title": "File:Pig tongue (20241105).jpg",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_tongue_(20241105).jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
+   "imageCredit": null,
    "updated": "2026-11-30"
   },
   {
