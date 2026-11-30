@@ -22,7 +22,7 @@
     ['mo-phan', 'Mỡ phần', 80000, 1],
     ['oc-heo', 'Xương Lưng', 90000, 1],
     ['tai-heo', 'Xương đuôi', 140000, 1],
-    ['luoi-heo', 'Lưỡi heo', 150000, 1],
+    ['luoi-heo', 'Thịt thăn chuột', 150000, 1],
   ].map(([slug, name, price, available]) => ({ slug, name, price, stock: available ? null : 0 }));
   // stock: số kg còn lại; null = còn hàng nhưng chưa biết số kg (chưa hỏi xong máy chủ).
 
