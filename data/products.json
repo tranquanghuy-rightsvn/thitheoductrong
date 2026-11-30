@@ -56,31 +56,6 @@
    "updated": "2026-11-27"
   },
   {
-   "slug": "ba-chi-rut-suon",
-   "code": "SP02",
-   "name": "Ba chỉ rút sườn",
-   "category": "Ba chỉ",
-   "categorySlug": "ba-chi",
-   "desc": "Thịt bụng đã rút bỏ xương sườn, các lớp nạc và mỡ xen kẽ, dễ thái lát. Thường dùng để luộc, kho tàu, nướng, quay hoặc cuốn rau.",
-   "price": 155000,
-   "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/ba-chi-rut-suon.webp",
-   "inStock": true,
-   "search": "thịt ba chỉ, ba rọi, thịt ba rọi, ba chỉ lóc sườn, ba rọi rút sườn, ba chỉ lợn, thịt heo",
-   "imageCredit": {
-    "title": "A black circular plate holds four thick pieces of raw pork belly. The pork belly",
-    "author": "Yam B Chhetri",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "sourceUrl": "https://wordpress.org/photos/photo/5306a119c9/",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
-   "updated": "2026-11-27"
-  },
-  {
    "slug": "suon-gia-suon-cay",
    "code": "SP03",
    "name": "Sườn già (sườn cây)",
