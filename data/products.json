@@ -433,16 +433,16 @@
   {
    "slug": "oc-heo",
    "code": "SP31",
-   "name": "Óc heo",
-   "category": "Khác",
-   "categorySlug": "khac",
-   "desc": "Óc heo rất mềm và béo. Thường được chưng, hấp ngải cứu, nấu cháo hoặc chiên. Cần sơ chế nhẹ tay và nấu chín kỹ.",
+   "name": "Xương Lưng",
+   "category": "Xương",
+   "categorySlug": "xuong",
+   "desc": "Hầm với rau củ quả",
    "price": 90000,
    "unit": "kg",
-   "stock": 20,
+   "stock": 2.5,
    "image": "assets/images/products/oc-heo.webp",
    "inStock": true,
-   "search": "óc lợn, óc",
+   "search": "",
    "imageCredit": {
     "title": "File:Pork brain.jpg",
     "author": "Fumikas Sagisavas",
@@ -453,7 +453,7 @@
     "illustrative": false,
     "note": null
    },
-   "updated": "2026-11-27"
+   "updated": "2026-11-30"
   },
   {
    "slug": "tai-heo",
