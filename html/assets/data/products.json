@@ -525,6 +525,22 @@
         "illustrative": false,
         "note": null
       }
+    },
+    {
+      "id": "nac-dam",
+      "code": "SP40",
+      "name": "Nạc dăm",
+      "slug": "nac-dam",
+      "category": "Thịt nạc",
+      "categorySlug": "thit-nac",
+      "desc": "thịt nạc hợp làm chiên nướng nguyên tảng",
+      "price": 130000,
+      "priceText": "130.000 đ/kg",
+      "unit": "kg",
+      "stock": 2,
+      "inStock": true,
+      "image": "assets/images/products/nac-dam.jpg",
+      "url": null
     }
   ]
 }
