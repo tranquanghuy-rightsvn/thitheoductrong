@@ -43,20 +43,10 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 19,
       "inStock": true,
-      "image": "assets/images/products/ba-chi-co-suon.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Pork spare ribs.jpg",
-        "author": "Tim Evanson",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_spare_ribs.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": true,
-        "note": "Ảnh gốc ghi \"Pork spare ribs\" (sườn); không thấy rõ miếng ba chỉ còn sườn."
-      }
+      "image": "assets/images/products/ba-chi-co-suon.jpg",
+      "url": null
     },
     {
       "id": "suon-gia-suon-cay",
