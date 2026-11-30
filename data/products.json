@@ -279,21 +279,12 @@
    "desc": "Phần mỡ dày ở lưng heo, màu trắng. Thường dùng để thắng lấy mỡ nước và tóp mỡ, hoặc thái hạt lựu trộn vào nhân chả, giò, bánh.",
    "price": 80000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/mo-phan.webp",
+   "stock": 4,
+   "image": "assets/images/products/mo-phan.jpg",
    "inStock": true,
    "search": "mỡ heo, mỡ lá, mỡ lợn, mỡ",
-   "imageCredit": {
-    "title": "File:Salo 002.jpg",
-    "author": "Kagor",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salo_002.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Ảnh là mỡ muối có tẩm gia vị (salo), không phải mỡ phần tươi."
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "oc-heo",
