@@ -61,7 +61,7 @@
     {
       "id": "suon-gia-suon-cay",
       "code": "SP03",
-      "name": "Sườn già (sườn cây)",
+      "name": "Sườn già",
       "slug": "suon-gia-suon-cay",
       "category": "Sườn",
       "categorySlug": "suon",
@@ -69,7 +69,7 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 2,
       "inStock": true,
       "image": "assets/images/products/suon-gia-suon-cay.webp",
       "url": null,

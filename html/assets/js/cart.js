@@ -5,7 +5,7 @@
   // Danh sách do scripts/build.py sinh từ data/products.json - KHÔNG sửa tay (build lại sẽ ghi đè).
   const CATALOG = [
     ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 1],
-    ['suon-gia-suon-cay', 'Sườn già (sườn cây)', 140000, 1],
+    ['suon-gia-suon-cay', 'Sườn già', 140000, 1],
     ['nac-vai', 'Nạc vai', 120000, 1],
     ['thit-dui', 'Thịt đùi', 120000, 1],
     ['ma-heo', 'Má heo', 140000, 1],
