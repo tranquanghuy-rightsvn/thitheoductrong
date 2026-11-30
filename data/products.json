@@ -183,21 +183,12 @@
    "desc": "Dạ dày heo dày, ăn giòn dai. Làm sạch kỹ trước khi chế biến. Phổ biến với các món hầm tiêu xanh, luộc chấm mắm, xào chua ngọt hoặc phá lấu.",
    "price": 140000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/da-day-bao-tu.webp",
+   "stock": 1,
+   "image": "assets/images/products/da-day-bao-tu.jpg",
    "inStock": true,
    "search": "bao tử heo, dạ dày heo, bao tử, dạ dày lợn, nội tạng",
-   "imageCredit": {
-    "title": "File:Chilled Hog Maw.jpg",
-    "author": "François Nguyen",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chilled_Hog_Maw.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "tim-heo",
