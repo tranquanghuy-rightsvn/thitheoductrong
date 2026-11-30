@@ -251,20 +251,10 @@
       "price": 60000,
       "priceText": "60.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 4.5,
       "inStock": true,
-      "image": "assets/images/products/xuong-dau-heo.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Pig slaughtering demonstration Pigs Head, After (6391228989).jpg",
-        "author": "90.5 WESA",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_slaughtering_demonstration_Pigs_Head,_After_(6391228989).jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": true,
-        "note": "Ảnh đầu heo đã lọc một phần thịt, còn da và mõm."
-      }
+      "image": "assets/images/products/xuong-dau-heo.jpg",
+      "url": null
     },
     {
       "id": "xuong-lon-xon",
