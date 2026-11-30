@@ -203,20 +203,10 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 0.3,
       "inStock": true,
-      "image": "assets/images/products/tim-heo.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Pig hearts.jpg",
-        "author": "Fumikas Sagisavas",
-        "license": "CC0",
-        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_hearts.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": false,
-        "note": null
-      }
+      "image": "assets/images/products/tim-heo.jpg",
+      "url": null
     },
     {
       "id": "gan-heo",
