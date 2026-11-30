@@ -39,21 +39,12 @@
    "desc": "Phần thịt bụng còn kèm xương sườn, có các lớp nạc và mỡ xen kẽ. Thịt béo vừa, thơm, hợp để nướng, kho, rim mặn ngọt hoặc quay.",
    "price": 140000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/ba-chi-co-suon.webp",
+   "stock": 19,
+   "image": "assets/images/products/ba-chi-co-suon.jpg",
    "inStock": true,
    "search": "thịt ba chỉ, ba rọi, thịt ba rọi, ba chỉ sườn, thịt ba chỉ có sườn, ba chỉ lợn, thịt heo",
-   "imageCredit": {
-    "title": "File:Pork spare ribs.jpg",
-    "author": "Tim Evanson",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_spare_ribs.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Ảnh gốc ghi \"Pork spare ribs\" (sườn); không thấy rõ miếng ba chỉ còn sườn."
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "suon-gia-suon-cay",
