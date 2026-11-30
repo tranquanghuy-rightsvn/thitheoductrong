@@ -199,21 +199,12 @@
    "desc": "Tim heo có thớ chắc, ít mỡ, ăn giòn mềm. Thường thái lát để xào, nấu cháo, nấu canh hoặc hấp. Không nên nấu quá lâu vì dễ bị dai.",
    "price": 140000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/tim-heo.webp",
+   "stock": 0.3,
+   "image": "assets/images/products/tim-heo.jpg",
    "inStock": true,
    "search": "tim lợn, tim, nội tạng",
-   "imageCredit": {
-    "title": "File:Pig hearts.jpg",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_hearts.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "gan-heo",
