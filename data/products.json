@@ -296,19 +296,10 @@
    "price": 90000,
    "unit": "kg",
    "stock": 2.5,
-   "image": "assets/images/products/oc-heo.webp",
+   "image": "assets/images/products/oc-heo.jpg",
    "inStock": true,
    "search": "",
-   "imageCredit": {
-    "title": "File:Pork brain.jpg",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_brain.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
+   "imageCredit": null,
    "updated": "2026-11-30"
   },
   {
