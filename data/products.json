@@ -167,21 +167,12 @@
    "desc": "Phần ruột già của heo, thành dày, ăn dai giòn. Cần làm sạch kỹ và nấu chín hoàn toàn. Thường dùng để khìa, nướng, chiên giòn hoặc nấu phá lấu.",
    "price": 60000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/pheo-ruot-gia.webp",
+   "stock": 1,
+   "image": "assets/images/products/pheo-ruot-gia.jpg",
    "inStock": true,
    "search": "lòng heo, phèo, ruột già, lòng già, lòng lợn, nội tạng",
-   "imageCredit": {
-    "title": "File:Pig Intestines 🐖.jpg",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_Intestines_%F0%9F%90%96.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Nguồn chỉ ghi lòng heo, không xác nhận là ruột già."
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "da-day-bao-tu",
