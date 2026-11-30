@@ -11,7 +11,7 @@
     ['ma-heo', 'nọng heo', 120000, 1],
     ['chan-gio-truoc', 'Chân giò trước', 110000, 1],
     ['chan-gio-sau', 'Chân giò sau', 110000, 1],
-    ['long-non', 'Lòng non', 60000, 1],
+    ['long-non', 'Lòng non', 79000, 1],
     ['pheo-ruot-gia', 'Phèo (ruột già)', 60000, 1],
     ['da-day-bao-tu', 'Dạ dày (bao tử)', 140000, 1],
     ['tim-heo', 'Tim heo', 140000, 1],
