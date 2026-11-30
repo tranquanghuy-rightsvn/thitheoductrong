@@ -119,21 +119,12 @@
    "desc": "Phần chân trước của heo, gồm da, gân, xương và thịt. Hợp để hầm, nấu canh măng, nấu bún, kho hoặc làm giả cầy.",
    "price": 110000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/chan-gio-truoc.webp",
+   "stock": 2,
+   "image": "assets/images/products/chan-gio-truoc.jpg",
    "inStock": true,
    "search": "giò heo, chân giò, chân heo, móng giò, giò trước, chân giò lợn",
-   "imageCredit": {
-    "title": "File:HK SYP 西營盤 Sai Ying Pun 正街 Centre Street shop butcher pig pork feet February 2022 Px3 03.jpg",
-    "author": "Wangnleenai Moszlion",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E6%AD%A3%E8%A1%97_Centre_Street_shop_butcher_pig_pork_feet_February_2022_Px3_03.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Nguồn chỉ ghi chân heo, không xác nhận là chân trước."
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "chan-gio-sau",
