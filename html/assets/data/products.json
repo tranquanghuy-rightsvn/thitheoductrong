@@ -269,18 +269,8 @@
       "unit": "kg",
       "stock": 3,
       "inStock": true,
-      "image": "assets/images/products/xuong-lon-xon.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "Pork neck bones",
-        "author": "joyosity",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "sourceUrl": "https://www.flickr.com/photos/33993074@N00/8163053582",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": true,
-        "note": "Ảnh là xương cổ heo; ảnh gốc nhỏ (376px)."
-      }
+      "image": "assets/images/products/xuong-lon-xon.jpg",
+      "url": null
     },
     {
       "id": "mo-phan",
