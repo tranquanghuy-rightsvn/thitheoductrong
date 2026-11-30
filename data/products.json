@@ -151,21 +151,12 @@
    "desc": "Phần ruột non của heo, có vị béo nhẹ và giòn khi chế biến vừa chín. Cần làm sạch kỹ trước khi nấu. Hợp để luộc, xào dưa, nướng hoặc ăn kèm cháo lòng.",
    "price": 60000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/long-non.webp",
+   "stock": 1.5,
+   "image": "assets/images/products/long-non.jpg",
    "inStock": true,
    "search": "lòng heo, lòng, ruột non, lòng lợn, nội tạng",
-   "imageCredit": {
-    "title": "File:Pork small intestines.jpg",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_small_intestines.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "pheo-ruot-gia",
