@@ -383,13 +383,13 @@
   {
    "slug": "xuong-lon-xon",
    "code": "SP36",
-   "name": "Xương lộn xộn",
+   "name": "Xương ống",
    "category": "Xương",
    "categorySlug": "xuong",
-   "desc": "Hỗn hợp các loại xương heo, còn bám thịt tùy miếng. Phù hợp để ninh lấy nước dùng, nấu canh rau củ hoặc nấu lẩu.",
+   "desc": "Phù hợp để ninh lấy nước dùng, nấu canh rau củ hoặc nấu lẩu.",
    "price": 80000,
    "unit": "kg",
-   "stock": 20,
+   "stock": 3,
    "image": "assets/images/products/xuong-lon-xon.webp",
    "inStock": true,
    "search": "xương heo, xương hầm, xương nấu nước lèo, xương vụn, xương lợn",
@@ -403,7 +403,7 @@
     "illustrative": true,
     "note": "Ảnh là xương cổ heo; ảnh gốc nhỏ (376px)."
    },
-   "updated": "2026-11-27"
+   "updated": "2026-11-30"
   },
   {
    "slug": "mo-phan",
