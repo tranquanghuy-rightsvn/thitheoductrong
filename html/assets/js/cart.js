@@ -17,7 +17,7 @@
     ['tim-heo', 'Tim heo', 140000, 1],
     ['gan-heo', 'Gan heo', 60000, 1],
     ['cat-heo', 'Cật heo', 60000, 1],
-    ['xuong-dau-heo', 'xương đầu heo', 60000, 1],
+    ['xuong-dau-heo', 'Đầu heo', 60000, 1],
     ['xuong-lon-xon', 'Xương ống', 80000, 1],
     ['mo-phan', 'Mỡ phần', 80000, 1],
     ['oc-heo', 'Xương Lưng', 90000, 1],
