@@ -103,7 +103,7 @@
    "desc": "Phần thịt ở vùng má, có nạc và mỡ đan xen, ăn mềm và hơi giòn. Ngon khi nướng, luộc hoặc áp chảo.",
    "price": 140000,
    "unit": "kg",
-   "stock": 20,
+   "stock": 1,
    "image": "assets/images/products/ma-heo.webp",
    "inStock": true,
    "search": "thịt má heo, thịt má, má lợn, thịt heo",
@@ -117,7 +117,7 @@
     "illustrative": true,
     "note": "Ảnh là phần \"tontoro\" (vùng cổ/má) thái lát."
    },
-   "updated": "2026-11-27"
+   "updated": "2026-11-30"
   },
   {
    "slug": "chan-gio-truoc",
