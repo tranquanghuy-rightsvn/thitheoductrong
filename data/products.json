@@ -231,21 +231,12 @@
    "desc": "Cật (thận) heo giòn khi nấu vừa chín. Cần bổ đôi, lọc bỏ phần trắng bên trong và rửa sạch để bớt mùi. Hợp để xào, nấu cháo hoặc nấu canh.",
    "price": 60000,
    "unit": "kg",
-   "stock": 20,
-   "image": "assets/images/products/cat-heo.webp",
+   "stock": 0.3,
+   "image": "assets/images/products/cat-heo.jpg",
    "inStock": true,
    "search": "cật lợn, thận heo, bầu dục, cật, nội tạng",
-   "imageCredit": {
-    "title": "Pork kidneys",
-    "author": "Fumikas Sagisavas",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
-    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=148902480",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": false,
-    "note": null
-   },
-   "updated": "2026-11-27"
+   "imageCredit": null,
+   "updated": "2026-11-30"
   },
   {
    "slug": "xuong-dau-heo",
