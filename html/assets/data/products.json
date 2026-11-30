@@ -123,20 +123,10 @@
       "price": 110000,
       "priceText": "110.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 2,
       "inStock": true,
-      "image": "assets/images/products/chan-gio-truoc.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:HK SYP 西營盤 Sai Ying Pun 正街 Centre Street shop butcher pig pork feet February 2022 Px3 03.jpg",
-        "author": "Wangnleenai Moszlion",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E6%AD%A3%E8%A1%97_Centre_Street_shop_butcher_pig_pork_feet_February_2022_Px3_03.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": true,
-        "note": "Nguồn chỉ ghi chân heo, không xác nhận là chân trước."
-      }
+      "image": "assets/images/products/chan-gio-truoc.jpg",
+      "url": null
     },
     {
       "id": "chan-gio-sau",
