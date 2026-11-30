@@ -171,20 +171,10 @@
       "price": 60000,
       "priceText": "60.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 1,
       "inStock": true,
-      "image": "assets/images/products/pheo-ruot-gia.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Pig Intestines 🐖.jpg",
-        "author": "Fumikas Sagisavas",
-        "license": "CC0",
-        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pig_Intestines_%F0%9F%90%96.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": true,
-        "note": "Nguồn chỉ ghi lòng heo, không xác nhận là ruột già."
-      }
+      "image": "assets/images/products/pheo-ruot-gia.jpg",
+      "url": null
     },
     {
       "id": "da-day-bao-tu",
