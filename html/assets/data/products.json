@@ -283,20 +283,10 @@
       "price": 80000,
       "priceText": "80.000 đ/kg",
       "unit": "kg",
-      "stock": 20,
+      "stock": 4,
       "inStock": true,
-      "image": "assets/images/products/mo-phan.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "File:Salo 002.jpg",
-        "author": "Kagor",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salo_002.jpg",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": true,
-        "note": "Ảnh là mỡ muối có tẩm gia vị (salo), không phải mỡ phần tươi."
-      }
+      "image": "assets/images/products/mo-phan.jpg",
+      "url": null
     },
     {
       "id": "oc-heo",
