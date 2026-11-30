@@ -104,19 +104,10 @@
    "price": 140000,
    "unit": "kg",
    "stock": 1,
-   "image": "assets/images/products/ma-heo.webp",
+   "image": "assets/images/products/ma-heo.jpg",
    "inStock": true,
    "search": "thịt má heo, thịt má, má lợn, thịt heo",
-   "imageCredit": {
-    "title": "File:大須サノヤで買った豚トロ2905 04.jpg",
-    "author": "経済特区",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%A0%88%E3%82%B5%E3%83%8E%E3%83%A4%E3%81%A7%E8%B2%B7%E3%81%A3%E3%81%9F%E8%B1%9A%E3%83%88%E3%83%AD2905_04.jpg",
-    "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-    "illustrative": true,
-    "note": "Ảnh là phần \"tontoro\" (vùng cổ/má) thái lát."
-   },
+   "imageCredit": null,
    "updated": "2026-11-30"
   },
   {
