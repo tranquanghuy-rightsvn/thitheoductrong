@@ -317,18 +317,8 @@
       "unit": "kg",
       "stock": 0.5,
       "inStock": true,
-      "image": "assets/images/products/tai-heo.webp",
-      "url": null,
-      "imageCredit": {
-        "title": "Raw Pigs Ears",
-        "author": "jimbomack66",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "sourceUrl": "https://www.flickr.com/photos/39955747@N06/4670838082",
-        "changes": "cắt khung vuông, thu nhỏ, chuyển sang WebP",
-        "illustrative": false,
-        "note": null
-      }
+      "image": "assets/images/products/tai-heo.jpg",
+      "url": null
     },
     {
       "id": "luoi-heo",
