@@ -20,7 +20,7 @@
     ['xuong-dau-heo', 'xương đầu heo', 60000, 1],
     ['xuong-lon-xon', 'Xương ống', 80000, 1],
     ['mo-phan', 'Mỡ phần', 80000, 1],
-    ['oc-heo', 'Óc heo', 90000, 1],
+    ['oc-heo', 'Xương Lưng', 90000, 1],
     ['tai-heo', 'Tai heo', 140000, 1],
     ['luoi-heo', 'Lưỡi heo', 150000, 1],
   ].map(([slug, name, price, available]) => ({ slug, name, price, stock: available ? null : 0 }));
