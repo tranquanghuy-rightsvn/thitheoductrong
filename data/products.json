@@ -101,14 +101,14 @@
    "category": "Khác",
    "categorySlug": "khac",
    "desc": "Phần thịt ở vùng má, có nạc và mỡ đan xen, ăn mềm và hơi giòn. Ngon khi nướng, luộc hoặc áp chảo.",
-   "price": 120000,
+   "price": 100000,
    "unit": "kg",
    "stock": 1,
    "image": "assets/images/products/ma-heo.jpg",
    "inStock": true,
    "search": "thịt má heo, thịt má, má lợn, thịt heo",
    "imageCredit": null,
-   "updated": "2026-11-30"
+   "updated": "2026-12-05"
   },
   {
    "slug": "chan-gio-truoc",
