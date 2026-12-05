@@ -8,7 +8,7 @@
     ['suon-gia-suon-cay', 'Sườn già', 140000, 1],
     ['nac-vai', 'Thịt vai', 120000, 1],
     ['thit-dui', 'Thịt đùi', 120000, 1],
-    ['ma-heo', 'nọng heo', 120000, 1],
+    ['ma-heo', 'nọng heo', 100000, 1],
     ['chan-gio-truoc', 'Chân giò trước', 110000, 1],
     ['chan-gio-sau', 'Chân giò sau', 110000, 1],
     ['long-non', 'Lòng non', 80000, 1],
