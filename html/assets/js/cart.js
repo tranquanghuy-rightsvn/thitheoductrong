@@ -4,7 +4,7 @@
   // [slug, tên, giá VND/kg (0 = Liên hệ), còn hàng (1/0)]. Số kg sống hỏi máy chủ lúc tải trang.
   // Danh sách do scripts/build.py sinh từ data/products.json - KHÔNG sửa tay (build lại sẽ ghi đè).
   const CATALOG = [
-    ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 1],
+    ['ba-chi-co-suon', 'Ba chỉ có sườn', 140000, 0],
     ['suon-gia-suon-cay', 'Sườn già', 140000, 1],
     ['nac-vai', 'Thịt vai', 120000, 0],
     ['thit-dui', 'Thịt đùi', 120000, 1],
