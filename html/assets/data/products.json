@@ -123,8 +123,8 @@
       "price": 110000,
       "priceText": "110.000 đ/kg",
       "unit": "kg",
-      "stock": 0,
-      "inStock": false,
+      "stock": 2.5,
+      "inStock": true,
       "image": "assets/images/products/chan-gio-truoc.jpg",
       "url": null
     },
@@ -315,8 +315,8 @@
       "price": 100000,
       "priceText": "100.000 đ/kg",
       "unit": "kg",
-      "stock": 0,
-      "inStock": false,
+      "stock": 2,
+      "inStock": true,
       "image": "assets/images/products/tai-heo.jpg",
       "url": null
     },
