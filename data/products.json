@@ -119,9 +119,9 @@
    "desc": "Phần chân trước của heo, gồm da, gân, xương và thịt. Hợp để hầm, nấu canh măng, nấu bún, kho hoặc làm giả cầy.",
    "price": 110000,
    "unit": "kg",
-   "stock": 0,
+   "stock": 2.5,
    "image": "assets/images/products/chan-gio-truoc.jpg",
-   "inStock": false,
+   "inStock": true,
    "search": "giò heo, chân giò, chân heo, móng giò, giò trước, chân giò lợn",
    "imageCredit": null,
    "updated": "2026-11-30"
@@ -311,9 +311,9 @@
    "desc": "Xương hầm ngọt nước",
    "price": 100000,
    "unit": "kg",
-   "stock": 0,
+   "stock": 2,
    "image": "assets/images/products/tai-heo.jpg",
-   "inStock": false,
+   "inStock": true,
    "search": "",
    "imageCredit": null,
    "updated": "2026-11-30"
