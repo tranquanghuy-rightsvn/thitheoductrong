@@ -19,7 +19,7 @@
     ['cat-heo', 'Cật heo', 60000, 1],
     ['xuong-dau-heo', 'Đầu heo', 60000, 1],
     ['xuong-lon-xon', 'Xương ống', 80000, 1],
-    ['mo-phan', 'Mỡ phần', 80000, 1],
+    ['mo-phan', 'Mỡ phần', 80000, 0],
     ['oc-heo', 'Xương Lưng', 100000, 1],
     ['tai-heo', 'Xương đuôi', 100000, 0],
     ['luoi-heo', 'Thịt thăn chuột', 140000, 1],
