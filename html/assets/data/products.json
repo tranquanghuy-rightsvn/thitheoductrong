@@ -283,8 +283,8 @@
       "price": 80000,
       "priceText": "80.000 đ/kg",
       "unit": "kg",
-      "stock": 0,
-      "inStock": false,
+      "stock": 2,
+      "inStock": true,
       "image": "assets/images/products/mo-phan.jpg",
       "url": null
     },
