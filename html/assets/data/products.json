@@ -75,7 +75,7 @@
       "price": 120000,
       "priceText": "120.000 đ/kg",
       "unit": "kg",
-      "stock": 6,
+      "stock": 3,
       "inStock": true,
       "image": "assets/images/products/nac-vai.jpg",
       "url": null
@@ -91,7 +91,7 @@
       "price": 120000,
       "priceText": "120.000 đ/kg",
       "unit": "kg",
-      "stock": 10,
+      "stock": 8,
       "inStock": true,
       "image": "assets/images/products/thit-dui.jpg",
       "url": null
@@ -187,8 +187,8 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 1,
-      "inStock": true,
+      "stock": 0,
+      "inStock": false,
       "image": "assets/images/products/da-day-bao-tu.jpg",
       "url": null
     },
@@ -203,8 +203,8 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 0.3,
-      "inStock": true,
+      "stock": 0,
+      "inStock": false,
       "image": "assets/images/products/tim-heo.jpg",
       "url": null
     },
@@ -363,7 +363,7 @@
       "price": 120000,
       "priceText": "120.000 đ/kg",
       "unit": "kg",
-      "stock": 4.5,
+      "stock": 2.5,
       "inStock": true,
       "image": "assets/images/products/thit-cot-let.jpg",
       "url": null
