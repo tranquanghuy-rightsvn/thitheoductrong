@@ -71,9 +71,9 @@
    "desc": "Phần thịt ở vai heo, nạc là chính, có xen một ít mỡ và gân nên không bị khô. Phù hợp để xay làm nhân, kho, rang, xào hoặc nướng.",
    "price": 120000,
    "unit": "kg",
-   "stock": 2,
+   "stock": 0,
    "image": "assets/images/products/nac-vai.jpg",
-   "inStock": true,
+   "inStock": false,
    "search": "thịt nạc vai, thịt vai, thịt nạc, nạc heo, thịt heo nạc, nạc vai lợn, thịt heo",
    "imageCredit": null,
    "updated": "2026-11-30"
