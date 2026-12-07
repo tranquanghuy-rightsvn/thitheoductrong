@@ -21,7 +21,7 @@
     ['xuong-lon-xon', 'Xương ống', 80000, 1],
     ['mo-phan', 'Mỡ phần', 80000, 1],
     ['oc-heo', 'Xương Lưng', 100000, 1],
-    ['tai-heo', 'Xương đuôi', 100000, 1],
+    ['tai-heo', 'Xương đuôi', 100000, 0],
     ['luoi-heo', 'Thịt thăn chuột', 140000, 1],
     ['nac-dam', 'Nạc dăm', 130000, 1],
     ['thit-cot-let', 'Thịt cốt lết', 120000, 1],
