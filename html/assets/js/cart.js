@@ -9,7 +9,7 @@
     ['nac-vai', 'Thịt vai', 120000, 0],
     ['thit-dui', 'Thịt đùi', 120000, 1],
     ['ma-heo', 'nọng heo', 100000, 1],
-    ['chan-gio-truoc', 'Chân giò trước', 110000, 1],
+    ['chan-gio-truoc', 'Chân giò trước', 110000, 0],
     ['chan-gio-sau', 'Chân giò sau', 110000, 1],
     ['long-non', 'Lòng non', 80000, 1],
     ['pheo-ruot-gia', 'Phèo (ruột già)', 70000, 1],
@@ -24,7 +24,7 @@
     ['tai-heo', 'Xương đuôi', 100000, 0],
     ['luoi-heo', 'Thịt thăn chuột', 140000, 1],
     ['nac-dam', 'Nạc dăm', 130000, 1],
-    ['thit-cot-let', 'Thịt cốt lết', 120000, 1],
+    ['thit-cot-let', 'Thịt cốt lết', 120000, 0],
   ].map(([slug, name, price, available]) => ({ slug, name, price, stock: available ? null : 0 }));
   // stock: số kg còn lại; null = còn hàng nhưng chưa biết số kg (chưa hỏi xong máy chủ).
 
