@@ -43,7 +43,7 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 4,
+      "stock": 5,
       "inStock": true,
       "image": "assets/images/products/ba-chi-co-suon.jpg",
       "url": null
@@ -123,8 +123,8 @@
       "price": 110000,
       "priceText": "110.000 đ/kg",
       "unit": "kg",
-      "stock": 0,
-      "inStock": false,
+      "stock": 1,
+      "inStock": true,
       "image": "assets/images/products/chan-gio-truoc.jpg",
       "url": null
     },
@@ -363,7 +363,7 @@
       "price": 120000,
       "priceText": "120.000 đ/kg",
       "unit": "kg",
-      "stock": 0.5,
+      "stock": 1.5,
       "inStock": true,
       "image": "assets/images/products/thit-cot-let.jpg",
       "url": null
