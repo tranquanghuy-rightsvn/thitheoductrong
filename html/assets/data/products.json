@@ -43,7 +43,7 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 3,
+      "stock": 1,
       "inStock": true,
       "image": "assets/images/products/ba-chi-co-suon.jpg",
       "url": null
@@ -331,8 +331,8 @@
       "price": 140000,
       "priceText": "140.000 đ/kg",
       "unit": "kg",
-      "stock": 1.5,
-      "inStock": true,
+      "stock": 0,
+      "inStock": false,
       "image": "assets/images/products/luoi-heo.jpg",
       "url": null
     },
