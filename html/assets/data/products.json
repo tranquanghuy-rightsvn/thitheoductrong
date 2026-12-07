@@ -75,8 +75,8 @@
       "price": 120000,
       "priceText": "120.000 đ/kg",
       "unit": "kg",
-      "stock": 2,
-      "inStock": true,
+      "stock": 0,
+      "inStock": false,
       "image": "assets/images/products/nac-vai.jpg",
       "url": null
     },
