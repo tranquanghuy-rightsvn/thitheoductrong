@@ -139,8 +139,8 @@
       "price": 110000,
       "priceText": "110.000 đ/kg",
       "unit": "kg",
-      "stock": 1.5,
-      "inStock": true,
+      "stock": 0,
+      "inStock": false,
       "image": "assets/images/products/chan-gio-sau.jpg",
       "url": null
     },
@@ -283,7 +283,7 @@
       "price": 80000,
       "priceText": "80.000 đ/kg",
       "unit": "kg",
-      "stock": 2,
+      "stock": 1,
       "inStock": true,
       "image": "assets/images/products/mo-phan.jpg",
       "url": null

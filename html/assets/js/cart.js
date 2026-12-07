@@ -10,7 +10,7 @@
     ['thit-dui', 'Thịt đùi', 120000, 1],
     ['ma-heo', 'nọng heo', 100000, 1],
     ['chan-gio-truoc', 'Chân giò trước', 110000, 0],
-    ['chan-gio-sau', 'Chân giò sau', 110000, 1],
+    ['chan-gio-sau', 'Chân giò sau', 110000, 0],
     ['long-non', 'Lòng non', 80000, 1],
     ['pheo-ruot-gia', 'Phèo (ruột già)', 70000, 1],
     ['da-day-bao-tu', 'Dạ dày (bao tử)', 140000, 0],
