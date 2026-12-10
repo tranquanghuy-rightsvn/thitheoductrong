@@ -4,13 +4,18 @@
   const opener = document.querySelector('.menu-toggle');
   if (!menu || !opener) return;
 
+  const header = opener.closest('header');
+
   const setOpen = (open) => {
+    // Ngăn kéo bắt đầu ngay dưới header để nút 3 gạch / X không bị che.
+    if (open && header) menu.style.setProperty('--menu-top', `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
     menu.classList.toggle('active', open);
     document.body.classList.toggle('menu-open', open);
     opener.setAttribute('aria-expanded', String(open));
+    opener.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
   };
 
-  opener.addEventListener('click', () => setOpen(true));
+  opener.addEventListener('click', () => setOpen(!menu.classList.contains('active')));
   menu.querySelector('#close-menumobile')?.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
 
