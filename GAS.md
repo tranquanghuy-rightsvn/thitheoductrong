@@ -144,7 +144,7 @@ Không áp dụng (xem mục 0).
 | `data/posts.json` | CMS (commit chốt tin tức, ghi sau cùng) | ❌ |
 | `data/news/<slug>.json` | CMS | ❌ (riêng nội dung bài thiết kế riêng: sửa tay được, đây là nơi DUY NHẤT để sửa) |
 | `html/products/<slug>/`, `html/<slug-bài>/` (mang dấu `<!-- build.py:generated -->`) | `build.py` | ❌ |
-| Vùng danh sách trên trang viết tay (lưới sản phẩm trang chủ, Sản phẩm, Bảng giá, Tin tức, tin trang chủ, ô tìm kiếm, `CATALOG` trong `cart.js`), khối `<!-- seo -->`, `sitemap.xml`, `robots.txt`, `llms.txt`, `assets/data/products.json` | `build.py` | ❌ |
+| Vùng danh sách trên trang viết tay (lưới sản phẩm trang chủ, Sản phẩm, Bảng giá, Tin tức, tin trang chủ, ô tìm kiếm, `CATALOG` trong `cart.js`), khối `<!-- seo -->`, khối `<!-- analytics -->`, `sitemap.xml`, `robots.txt`, `llms.txt`, `assets/data/products.json` | `build.py` | ❌ |
 | Phần còn lại của trang viết tay (`index.html`, `gioi-thieu/`...) | Người | ✅ |
 | `templates/product.html`, `templates/post.html` (khung trang) | Người | ✅ — chỗ sửa giao diện |
 | `html/admin/index.html` | Người | ✅ (nhúng iframe, link thoát mở thẳng `/exec`) |

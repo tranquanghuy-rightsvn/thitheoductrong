@@ -12,7 +12,7 @@ Script này:
   1. Sinh trang chi tiết sản phẩm html/products/<slug>/index.html và trang bài viết html/<slug>/index.html.
   2. Vá các vùng có danh sách trên trang viết tay: lưới sản phẩm trang chủ, trang Sản phẩm, bảng giá,
      tin tức trang chủ, trang Tin tức, ô gợi ý tìm kiếm ở header MỌI trang, danh mục trong cart.js.
-  3. Sinh khối SEO (canonical, OG, JSON-LD) cho MỌI trang, sitemap.xml, robots.txt, llms.txt,
+  3. Sinh khối SEO (canonical, OG, JSON-LD) và mã Google Tag Manager/Analytics cho MỌI trang (trừ admin), sitemap.xml, robots.txt, llms.txt,
      html/assets/data/products.json.
   4. Xoá trang mồ côi (sản phẩm/bài đã xoá khỏi data/) - chỉ xoá thư mục mang dấu GENERATED.
 Chạy 2 lần liên tiếp phải không đổi gì (idempotent).
@@ -40,6 +40,16 @@ RELATED_PRODUCTS = 7
 RELATED_POSTS = 4
 HOME_NEWS = 8
 WARNINGS = []
+# Google Tag Manager (container chứa GA4 G-YP9MY9VD31): chèn vào <head> MỌI trang, trừ /admin/ (all_pages() đã loại).
+ANALYTICS = '''
+  <!-- analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MH3DT77Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- /analytics -->'''
 
 
 def rd(f):
@@ -423,6 +433,10 @@ def build_seo():
         url = f'{DOMAIN}/{d}/' if d else f'{DOMAIN}/'
         s = rd(f)
         s = re.sub(r'\n?\s*<!-- seo -->.*?<!-- /seo -->', '', s, flags=re.S)
+        s = re.sub(r'\n?\s*<!-- analytics -->.*?<!-- /analytics -->', '', s, flags=re.S)
+        s, n = re.subn(r'<meta name="viewport"[^>]*>', lambda m: m.group(0) + ANALYTICS, s, count=1)
+        if not n:
+            WARNINGS.append(f'{d or "/"}: thiếu <meta name="viewport">, chưa chèn được mã analytics')
         title = text(re.search(r'<title>(.*?)</title>', s, re.S).group(1))
         h1m = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         h1 = text(h1m.group(1)) if h1m else title
